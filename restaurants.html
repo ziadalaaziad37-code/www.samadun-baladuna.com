@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المطاعم - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --restaurant-color: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .restaurants-icon {
+            background-color: var(--white);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .restaurants-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .restaurants-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .restaurant-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border-right: 4px solid var(--restaurant-color);
+        }
+        
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, var(--restaurant-color), #c0392b);
+            color: var(--white);
+        }
+        
+        .restaurant-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .restaurant-card:hover .restaurant-avatar {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .restaurant-info {
+            flex: 1;
+        }
+        
+        .restaurant-name {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .restaurant-type {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-body {
+            padding: 20px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .restaurant-details {
+            margin-bottom: 15px;
+        }
+        
+        .restaurant-address, .restaurant-schedule, .restaurant-specialty, .restaurant-notes {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .restaurant-address i, .restaurant-schedule i, .restaurant-specialty i, .restaurant-notes i {
+            margin-left: 10px;
+            color: var(--restaurant-color);
+            font-size: 1.1rem;
+            margin-top: 2px;
+            min-width: 20px;
+        }
+        
+        .restaurant-phone {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .call-btn, .whatsapp-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .call-btn {
+            background: linear-gradient(135deg, var(--restaurant-color), #c0392b);
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .call-btn:hover, .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            display: none;
+            font-size: 1.1rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        /* أيقونات المطاعم */
+        .restaurant-icon {
+            font-size: 1.2rem;
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .restaurants-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .restaurants-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .restaurant-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .restaurant-phone {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="restaurants-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <h1>مطاعم سمادون</h1>
+            <p>اكتشف أفضل المطاعم في قريتنا واستمتع بأشهى المأكولات</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- قسم المطاعم -->
+        <div class="restaurants-section" id="restaurantsSection">
+            <h2 class="section-title">
+                <i class="fas fa-hamburger"></i> مطاعم سمادون
+            </h2>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="restaurantSearch" placeholder="ابحث عن مطعم...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <p>لا توجد نتائج مطابقة للبحث</p>
+            </div>
+            
+            <div class="restaurants-list" id="restaurantsList">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المطاعم
+        const restaurantsData = [
+            {
+                name: "كريباوي",
+                phones: [
+                    {number: "01017737417", type: "call"},
+                    {number: "01147376141", type: "call"}
+                ],
+                address: "عند موقف سمادون",
+                schedule: "من 11 صباحاً حتى 3 بعد منتصف الليل",
+                specialty: "الحواوشي - الكريب - البيتزا",
+                notes: "متخصص في الحواوشي والكريب والبيتزا وغيرها من الأكلات اللذيذة"
+            },
+            {
+                name: "أبو عبدو",
+                phones: [
+                    {number: "01284200371", type: "call"}
+                ],
+                address: "بجوار مزلقان السكة الحديد",
+                schedule: "خدمة 24 ساعة",
+                specialty: "الكشري - الحواوشي",
+                notes: "أشهر مطعم للكشري والحواوشي في المنطقة"
+            },
+            {
+                name: "الأصدقاء",
+                phones: [
+                    {number: "01146290606", type: "call"}
+                ],
+                address: "أمام شارع المدرسة الإعدادية - وسط البلد",
+                schedule: "خدمة 24 ساعة",
+                specialty: "البيتزا - الفطائر - الحواوشي",
+                notes: "أجواء ممتعة مع أشهى المأكولات"
+            },
+            {
+                name: "أبو علي",
+                phones: [
+                    {number: "01061715679", type: "call"}
+                ],
+                address: "أمام محل العطار",
+                schedule: "من 12 ظهراً حتى 3 بعد منتصف الليل",
+                specialty: "للمشويات - كفته - فراخ",
+                notes: ""
+            },
+            {
+                name: "الهنا",
+                phones: [
+                    {number: "01027671905", type: "call"}
+                ],
+                address: "عند كوبري الكفر",
+                schedule: "من 10 صباحاً حتى 2 بعد منتصف الليل",
+                specialty: "الوجبات السريعة - المشويات",
+                notes: "أجود أنواع اللحوم والمشويات - يوجد خدمه توصيل"
+            },
+            {
+                name: "الأمير",
+                phones: [
+                    {number: "01110109388", type: "call"}
+                ],
+                address: "بعد كوبري النعناعيه - الكوبري الثاني",
+                schedule: "من 11 ظهراً حتى 3 منتصف الليل",
+                specialty: "للمشويات",
+                notes: "مطعم متخصص في اكلات الشوي"
+            },
+            {
+                name: "كبابجي عبد المنعم بدوي",
+                phones: [
+                    {number: "01062761385", type: "call"}
+                ],
+                address: "شارع الجسر بجوار مسجد اسامه بن زيد",
+                schedule: "من 11 صباحاً حتى 12 منتصف الليل",
+                specialty: "المشويات - الكباب",
+                notes: "أشهى المشويات والكباب في سمادون"
+            },
+            {
+                name: "مشويات الأمراء",
+                phones: [
+                    {number: "01093237677", type: "call"},
+                    {number: "01010584034", type: "call"}
+                ],
+                address: "بجوار كوبري النعناعيه",
+                schedule: "من 12 ظهراً حتى 2 بعد منتصف الليل",
+                specialty: "المشويات - الكباب - الكفتة",
+                notes: "أجود أنواع اللحوم المشوية - يوجد خدمة توصيل"
+            },
+            {
+                name: "كشري أبو حسن",
+                phones: [
+                    {number: "01091333589", type: "call"}
+                ],
+                address: "كوبري السبل امام السوق الجديد",
+                schedule: "من 10 صباحاً حتى 11 مساءً",
+                specialty: "الكشري المصري",
+                notes: "أشهر كشري في المنطقة"
+            },
+            {
+                name: "The First",
+                phones: [
+                    {number: "01015598659", type: "call"}
+                ],
+                address: "بجوار كافتيريا تركواز - كوبري النعناعيه",
+                schedule: "من 10 صباحاً直到 1 بعد منتصف الليل",
+                specialty: "وجبات سريعة - مشروبات",
+                notes: "وجبات لذيذة ومتنوعة"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const restaurantsList = document.getElementById('restaurantsList');
+            const restaurantSearch = document.getElementById('restaurantSearch');
+            const noResults = document.getElementById('noResults');
+            
+            // عرض جميع المطاعم
+            function showAllRestaurants() {
+                restaurantsList.innerHTML = '';
+                
+                if (restaurantsData.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+                
+                restaurantsData.forEach(restaurant => {
+                    const restaurantCard = document.createElement('div');
+                    restaurantCard.className = `restaurant-card`;
+                    
+                    // إنشاء أزرار الاتصال لكل رقم
+                    let phonesHTML = '';
+                    if (restaurant.phones) {
+                        restaurant.phones.forEach(phone => {
+                            const isWhatsapp = phone.type === 'whatsapp';
+                            phonesHTML += `
+                                <a href="${isWhatsapp ? 'https://wa.me/20' + phone.number : 'tel:' + phone.number}" 
+                                   class="${isWhatsapp ? 'whatsapp-btn' : 'call-btn'}" 
+                                   title="${phone.number}">
+                                    <i class="${isWhatsapp ? 'fab fa-whatsapp' : 'fas fa-phone'}"></i>
+                                </a>
+                            `;
+                        });
+                    }
+                    
+                    restaurantCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="restaurant-avatar">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="restaurant-info">
+                                <h3 class="restaurant-name">${restaurant.name}</h3>
+                                <div class="restaurant-type">
+                                    <i class="fas fa-utensils restaurant-icon"></i> مطعم
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="restaurant-details">
+                                ${restaurant.address ? `<div class="restaurant-address"><i class="fas fa-map-marker-alt"></i> ${restaurant.address}</div>` : ''}
+                                ${restaurant.schedule ? `<div class="restaurant-schedule"><i class="fas fa-clock"></i> ${restaurant.schedule}</div>` : ''}
+                                ${restaurant.specialty ? `<div class="restaurant-specialty"><i class="fas fa-tag"></i> ${restaurant.specialty}</div>` : ''}
+                                ${restaurant.notes ? `<div class="restaurant-notes"><i class="fas fa-info-circle"></i> ${restaurant.notes}</div>` : ''}
+                            </div>
+                            ${phonesHTML ? `
+                            <div class="restaurant-phone">
+                                ${phonesHTML}
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    restaurantsList.appendChild(restaurantCard);
+                });
+            }
+            
+            // تصفية المطاعم حسب البحث
+            function filterRestaurants() {
+                const searchTerm = restaurantSearch.value.trim().toLowerCase();
+                const restaurantCards = restaurantsList.querySelectorAll('.restaurant-card');
+                
+                let visibleCards = 0;
+                
+                restaurantCards.forEach(card => {
+                    const name = card.querySelector('.restaurant-name').textContent.toLowerCase();
+                    const address = card.querySelector('.restaurant-address')?.textContent.toLowerCase() || '';
+                    const specialty = card.querySelector('.restaurant-specialty')?.textContent.toLowerCase() || '';
+                    const notes = card.querySelector('.restaurant-notes')?.textContent.toLowerCase() || '';
+                    
+                    if (name.includes(searchTerm) || address.includes(searchTerm) || specialty.includes(searchTerm) || notes.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // إظهار رسالة عدم وجود نتائج إذا لزم الأمر
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+            
+            // البحث ضمن المطاعم
+            restaurantSearch.addEventListener('input', function() {
+                filterRestaurants();
+            });
+            
+            // عرض المطاعم عند تحميل الصفحة
+            showAllRestaurants();
+        });
+    </script>
+</body>
+</html>

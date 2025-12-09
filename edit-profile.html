@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعديل البيانات - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --error-color: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .profile-section {
+            padding: 2rem 15px;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-header h1 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .profile-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .profile-card-header {
+            padding: 2rem 2rem 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            position: relative;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2.5rem;
+        }
+        
+        .profile-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .profile-card-body {
+            padding: 1.5rem 2rem 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f9f9f9;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.2);
+        }
+        
+        .error {
+            color: var(--error-color);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(142, 68, 173, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(142, 68, 173, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(142, 68, 173, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 576px) {
+            .profile-card {
+                margin: 0 10px;
+            }
+            
+            .profile-card-header {
+                padding: 1.5rem 1.5rem 1rem;
+            }
+            
+            .profile-card-body {
+                padding: 1.5rem 1.5rem 2rem;
+            }
+            
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+            
+            .profile-name {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="index2.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <div class="container profile-section">
+        <div class="profile-header">
+            <h1>تعديل البيانات الشخصية</h1>
+            <p>قم بتحديث معلومات حسابك في سمادون بلدنا</p>
+        </div>
+        
+        <div class="profile-card">
+            <div class="profile-card-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-edit"></i>
+                </div>
+                <h2 class="profile-name" id="profileName">...</h2>
+            </div>
+            
+            <div class="profile-card-body">
+                <form id="editForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">الاسم الكامل</label>
+                        <input type="text" id="name" class="form-input" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">رقم الهاتف</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="أدخل رقم هاتفك" required>
+                        <div id="phoneError" class="error">رقم الهاتف مستخدم بالفعل</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" class="form-label">كلمة المرور الجديدة (اتركها فارغة إذا لم ترغب في التغيير)</label>
+                        <input type="password" id="password" class="form-input" placeholder="كلمة المرور الجديدة">
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> حفظ التغييرات
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">
+                            <i class="fas fa-times"></i> إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل بيانات المستخدم من localStorage
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || {};
+            
+            // تعبئة بيانات المستخدم في النموذج
+            if (currentUser.name) {
+                document.getElementById('name').value = currentUser.name;
+                document.getElementById('profileName').textContent = currentUser.name;
+            } else {
+                document.getElementById('profileName').textContent = "مستخدم سمادون بلدنا";
+            }
+            
+            if (currentUser.phone) {
+                document.getElementById('phone').value = currentUser.phone;
+            }
+            
+            // إذا لم يكن المستخدم مسجل الدخول، توجيهه إلى صفحة التسجيل
+            if (!localStorage.getItem('isLoggedIn') || localStorage.getItem('isLoggedIn') === 'false') {
+                window.location.href = 'login.html';
+            }
+            
+            // زر الإلغاء - التوجيه إلى index2.html
+            document.getElementById('cancelBtn').addEventListener('click', function() {
+                window.location.href = 'index2.html';
+            });
+            
+            // تحديث البيانات
+            document.getElementById('editForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const password = document.getElementById('password').value;
+                
+                // جلب جميع المستخدمين
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                
+                // التحقق من أن رقم الهاتف غير مستخدم من قبل مستخدم آخر
+                const phoneExists = users.some(u => u.phone === phone && u.id !== currentUser.id);
+                
+                if (phoneExists) {
+                    document.getElementById('phoneError').style.display = 'block';
+                    return;
+                } else {
+                    document.getElementById('phoneError').style.display = 'none';
+                }
+                
+                // تحديث بيانات المستخدم الحالي
+                const updatedUser = {
+                    ...currentUser,
+                    name: name,
+                    phone: phone
+                };
+                
+                // إذا تم إدخال كلمة مرور جديدة، قم بتحديثها
+                if (password) {
+                    updatedUser.password = password;
+                }
+                
+                // تحديث قائمة المستخدمين
+                const updatedUsers = users.map(u => u.id === currentUser.id ? updatedUser : u);
+                
+                // حفظ التغييرات
+                localStorage.setItem('users', JSON.stringify(updatedUsers));
+                localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+                
+                // توجيه المستخدم إلى صفحة index2.html بعد الحفظ
+                window.location.href = 'index2.html';
+            });
+        });
+    </script>
+</body>
+</html>

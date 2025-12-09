@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سمادون بلدنا</title>
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --section-padding: 2rem 0;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            text-align: right;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            padding: 0 15px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+            margin-left: 5px;
+        }
+
+        /* Improved Menu Toggle */
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 15px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            min-width: 250px;
+            z-index: 1001;
+            padding: 10px 0;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(142, 68, 173, 0.1);
+            color: var(--primary-color);
+        }
+
+        .dropdown-item i {
+            margin-left: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        main {
+            padding-top: var(--header-height);
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9));
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .welcome-content h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-content h1 span {
+            color: var(--secondary-color);
+        }
+
+        .welcome-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn i {
+            margin-left: 8px;
+        }
+
+        /* Sections */
+        .section {
+            padding: var(--section-padding);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-text h3 i {
+            margin-left: 10px;
+            color: var(--secondary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .about-text p i {
+            margin-left: 10px;
+            color: var(--secondary-color);
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Services Section - IMPROVED */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--text-color);
+            border: 1px solid #eee;
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+        }
+
+        .service-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .service-description {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* تنسيقات الخدمة الجديدة */
+        .service-card.new-service {
+            border: 2px solid var(--secondary-color);
+            background: linear-gradient(135deg, #fff, #fef9e7);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--button-hover));
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .service-card.new-service .service-icon {
+            color: var(--secondary-color);
+            font-size: 2.2rem;
+        }
+
+        .service-card.new-service:hover {
+            border-color: var(--button-hover);
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        /* زر عرض جميع الخدمات */
+        .view-all-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .view-all-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--primary-color);
+        }
+
+        .view-all-btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .view-all-btn i {
+            margin-right: 8px;
+        }
+
+        /* News and Jobs Section */
+        .news-jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .news-jobs-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .news-jobs-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-jobs-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .news-jobs-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .news-jobs-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .news-jobs-link {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .news-jobs-link:hover {
+            background-color: var(--secondary-color);
+            transform: translateX(-5px);
+        }
+
+        .news-jobs-link i {
+            margin-right: 5px;
+        }
+
+        /* Search Box */
+        .search-container {
+            margin-bottom: 2rem;
+            position: relative;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+        }
+
+        /* Footer - UPDATED */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .footer-logo span {
+            color: var(--secondary-color);
+            margin-left: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .social-link {
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 60px;
+            }
+
+            .welcome-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid, .news-jobs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="منصة متكاملة لخدمات قرية سمادون">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            
+            <div class="dropdown-toggle">
+                <button class="menu-toggle" aria-label="قائمة التنقل" aria-expanded="false">
+                    <i class="fas fa-bars menu-icon"></i>
+                </button>
+                
+                <div class="dropdown-menu">
+                    <a href="تحديث.html" class="dropdown-item"><i class="fas fa-comment-alt"></i>التحديثات</a>
+                    <a href="support.html" class="dropdown-item"><i class="fas fa-headset"></i> دعم التطبيق</a>
+                    <a href="المطور.html" class="dropdown-item"><i class="fas fa-user-tie"></i> عن المطور</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Welcome/Hero Section -->
+        <section class="welcome-section">
+            <div class="container welcome-content">
+                <h1>مرحبًا بك في تطبيق <span>سمادون بلدنا</span></h1>
+                <p>منصة متكاملة تقدم جميع الخدمات التي تحتاجها في قرية سمادون</p>
+                <div class="action-buttons">
+                    <a href="#services" class="btn btn-primary"><i class="fas fa-th-large"></i> استكشف الخدمات</a>
+                    <a href="#about" class="btn btn-secondary"><i class="fas fa-info-circle"></i> عن التطبيق</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section about-section" id="about">
+            <div class="container">
+                <h2 class="section-title">عن تطبيقنا</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3><i class="fas fa-star"></i> منصة متكاملة لخدمة أهالي القرية</h3>
+                        <p><i class="fas fa-check"></i> تطبيق سمادون بلدنا هو حل متكامل صمم خصيصًا لتلبية احتياجات أهالي قرية سمادون.</p>
+                        <p><i class="fas fa-check"></i> نوفر جميع الخدمات التي قد تحتاجها في حياتك اليومية.</p>
+                        <p><i class="fas fa-check"></i> نظام متكامل للتسوق والخدمات والمواصلات والتبرعات.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="1.jpg" alt="صورة قرية سمادون" loading="lazy" width="600" height="400">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section services-section" id="services">
+            <div class="container">
+                <h2 class="section-title">خدماتنا</h2>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="services-search" placeholder="ابحث عن خدمة..." aria-label="بحث عن خدمات">
+                    <div class="search-icon"><i class="fas fa-search"></i></div>
+                </div>
+                
+                <div class="services-grid">
+                    <!-- خدمة جديدة مع تمييز -->
+                    <a href="ارجع.html" class="service-card new-service" data-category="prayer">
+                        <div class="service-badge">جديد</div>
+                        <div class="service-icon"><i class="fas fa-mosque"></i></div>
+                        <h3 class="service-title">حملة ارجع صلي</h3>
+                        <p class="service-description">انضم إلى حملتنا لتشجيع الصلاة والعبادة</p>
+                    </a>
+                    
+                    <a href="donation.html" class="service-card" data-category="donation">
+                        <div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h3 class="service-title">التبرعات الخيرية</h3>
+                        <p class="service-description">ساهم في دعم الأيتام والمرضى والمشاريع الخيرية</p>
+                    </a>
+                    
+                    <a href="transport.html" class="service-card" data-category="transport">
+                        <div class="service-icon"><i class="fas fa-car"></i></div>
+                        <h3 class="service-title">مواصلات</h3>
+                        <p class="service-description">خدمات نقل ذكية داخل القرية وخارجها</p>
+                    </a>
+                    
+                    <a href="doctors.html" class="service-card" data-category="medical">
+                        <div class="service-icon"><i class="fas fa-user-md"></i></div>
+                        <h3 class="service-title">أطباء</h3>
+                        <p class="service-description">استشارات طبية وزيارات منزلية</p>
+                    </a>
+                    
+                    <a href="lawyers.html" class="service-card" data-category="legal">
+                        <div class="service-icon"><i class="fas fa-gavel"></i></div>
+                        <h3 class="service-title">محامون</h3>
+                        <p class="service-description">استشارات قانونية وتمثيل في المحاكم</p>
+                    </a>
+                </div>
+
+                <!-- زر عرض جميع الخدمات -->
+                <div class="view-all-container">
+                    <a href="home2.html" class="view-all-btn">
+                        <i class="fas fa-arrow-left"></i> عرض جميع الخدمات
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- News and Jobs Section -->
+        <section class="section news-jobs-section">
+            <div class="container">
+                <h2 class="section-title">آخر التحديثات</h2>
+                
+                <div class="news-jobs-grid">
+                    <div class="news-jobs-card">
+                        <div class="news-jobs-icon"><i class="fas fa-newspaper"></i></div>
+                        <h3 class="news-jobs-title">أخبار القرية</h3>
+                        <p class="news-jobs-description">آخر الأخبار والتطورات في قرية سمادون</p>
+                        <a href="news.html" class="news-jobs-link"><i class="fas fa-arrow-left"></i> عرض الأخبار</a>
+                    </div>
+                
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span>سمادون</span> بلدنا
+                </div>
+                <div class="footer-links">
+                    <a href="https://www.facebook.com/groups/841338130405076?locale=ar_AR" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/samadun_baladna?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2023 جميع الحقوق محفوظة
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript للتحكم في القائمة المنسدلة
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !isExpanded);
+                dropdownMenu.classList.toggle('active');
+            });
+            
+            // إغلاق القائمة عند النقر خارجها
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.dropdown-toggle')) {
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    dropdownMenu.classList.remove('active');
+                }
+            });
+            
+            // البحث في الخدمات
+            const servicesSearch = document.getElementById('services-search');
+            const serviceCards = document.querySelectorAll('.service-card');
+            
+            if (servicesSearch) {
+                servicesSearch.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    
+                    serviceCards.forEach(card => {
+                        const title = card.querySelector('.service-title').textContent.toLowerCase();
+                        const description = card.querySelector('.service-description').textContent.toLowerCase();
+                        
+                        if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

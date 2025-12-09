@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محلات العطارة - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --herbs-color: #27ae60;
+            --spices-color: #e74c3c;
+            --natural-color: #d35400;
+            --health-color: #16a085;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .herbs-icon {
+            background-color: var(--white);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .herbs-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .stores-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .store-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border-right: 4px solid var(--herbs-color);
+        }
+        
+        .store-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, var(--herbs-color), #219653);
+            color: var(--white);
+        }
+        
+        .store-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .store-card:hover .store-avatar {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .store-info {
+            flex: 1;
+        }
+        
+        .store-name {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .store-type {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-body {
+            padding: 20px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .store-details {
+            margin-bottom: 15px;
+        }
+        
+        .store-address, .store-schedule, .store-notes {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .store-address i, .store-schedule i, .store-notes i {
+            margin-left: 10px;
+            color: var(--herbs-color);
+            font-size: 1.1rem;
+            margin-top: 2px;
+            min-width: 20px;
+        }
+        
+        .store-phone {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .call-btn, .whatsapp-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .call-btn {
+            background: linear-gradient(135deg, var(--herbs-color), #219653);
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .call-btn:hover, .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            display: none;
+            font-size: 1.1rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        /* أيقونات المحلات */
+        .store-icon {
+            font-size: 1.2rem;
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .stores-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .stores-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .store-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .store-phone {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="herbs-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <h1>محلات العطارة في سمادون</h1>
+            <p>اكتشف أفضل محلات العطارة في قريتنا واحصل على احتياجاتك بسهولة</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- قسم محلات العطارة -->
+        <div class="herbs-section" id="herbsSection">
+            <h2 class="section-title">
+                <i class="fas fa-spa"></i> جميع محلات العطارة
+            </h2>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="storeSearch" placeholder="ابحث عن محل عطارة...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <p>لا توجد نتائج مطابقة للبحث</p>
+            </div>
+            
+            <div class="stores-list" id="storesList">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات محلات العطارة
+        const storesData = [
+            {
+                name: "عطارة الموسكي",
+                phones: [
+                    {number: "01019000725", type: "call"}
+                ],
+                address: "سمادون",
+                schedule: "من 9 صباحاً إلى 12 منتصف الليل",
+                notes: "جميع أنواع الأعشاب والمنتجات الطبيعية"
+            },
+            {
+                name: "عطارة الحمد",
+                phones: [
+                    {number: "01226765001", type: "call"}
+                ],
+                address: "سمادون",
+                notes: "يوجد خدمة توصيل - أعشاب طبيعية ومنتجات عطرية"
+            },
+            {
+                name: "عطارة رواد الحسين",
+                phones: [
+                    {number: "01029118211", type: "call"}
+                ],
+                address: "سمادون",
+                schedule: "من 9 صباحاً إلى 11 مساءً",
+                notes: "أعشاب طبية وعلاجية ومنتجات طبيعية"
+            },
+            {
+                name: "عطارة خير زمان",
+                phones: [
+                    {number: "0115290860", type: "call"}
+                ],
+                address: "سمادون",
+                schedule: "من 11 صباحاً إلى 9 مساءً",
+                notes: "أعشاب وتوابل ومنتجات طبيعية"
+            },
+            {
+                name: "عطارة زمان",
+                phones: [
+                    {number: "01000378414", type: "call"}
+                ],
+                address: "سمادون",
+                notes: "أعشاب عطرية وطبية ومنتجات طبيعية"
+            },
+            {
+                name: "عطارة العطار",
+                phones: [
+                    {number: "01095356026", type: "call"}
+                ],
+                address: "سمادون",
+                schedule: "من 9 صباحاً إلى 11 مساءً",
+                notes: "أعشاب وتوابل ومنتجات العطارة"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const storesList = document.getElementById('storesList');
+            const storeSearch = document.getElementById('storeSearch');
+            const noResults = document.getElementById('noResults');
+            
+            // عرض جميع المحلات
+            function showAllStores() {
+                storesList.innerHTML = '';
+                
+                if (storesData.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+                
+                storesData.forEach(store => {
+                    const storeCard = document.createElement('div');
+                    storeCard.className = `store-card`;
+                    
+                    // إنشاء أزرار الاتصال لكل رقم
+                    let phonesHTML = '';
+                    if (store.phones) {
+                        store.phones.forEach(phone => {
+                            const isWhatsapp = phone.type === 'whatsapp';
+                            phonesHTML += `
+                                <a href="${isWhatsapp ? 'https://wa.me/20' + phone.number : 'tel:' + phone.number}" 
+                                   class="${isWhatsapp ? 'whatsapp-btn' : 'call-btn'}" 
+                                   title="${phone.number}">
+                                    <i class="${isWhatsapp ? 'fab fa-whatsapp' : 'fas fa-phone'}"></i>
+                                </a>
+                            `;
+                        });
+                    }
+                    
+                    storeCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="store-avatar">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="store-info">
+                                <h3 class="store-name">${store.name}</h3>
+                                <div class="store-type">
+                                    <i class="fas fa-leaf store-icon"></i> عطارة ومنتجات طبيعية
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="store-details">
+                                ${store.address ? `<div class="store-address"><i class="fas fa-map-marker-alt"></i> ${store.address}</div>` : ''}
+                                ${store.schedule ? `<div class="store-schedule"><i class="fas fa-clock"></i> ${store.schedule}</div>` : ''}
+                                ${store.notes ? `<div class="store-notes"><i class="fas fa-info-circle"></i> ${store.notes}</div>` : ''}
+                            </div>
+                            ${phonesHTML ? `
+                            <div class="store-phone">
+                                ${phonesHTML}
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    storesList.appendChild(storeCard);
+                });
+            }
+            
+            // تصفية المحلات حسب البحث
+            function filterStores() {
+                const searchTerm = storeSearch.value.trim().toLowerCase();
+                const storeCards = storesList.querySelectorAll('.store-card');
+                
+                let visibleCards = 0;
+                
+                storeCards.forEach(card => {
+                    const name = card.querySelector('.store-name').textContent.toLowerCase();
+                    const address = card.querySelector('.store-address')?.textContent.toLowerCase() || '';
+                    const notes = card.querySelector('.store-notes')?.textContent.toLowerCase() || '';
+                    
+                    if (name.includes(searchTerm) || address.includes(searchTerm) || notes.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // إظهار رسالة عدم وجود نتائج إذا لزم الأمر
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+            
+            // البحث ضمن المحلات
+            storeSearch.addEventListener('input', function() {
+                filterStores();
+            });
+            
+            // عرض المحلات عند تحميل الصفحة
+            showAllStores();
+        });
+    </script>
+</body>
+</html>

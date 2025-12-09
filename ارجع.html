@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ارجع صلي - خدمات الصلاة</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a3d62;
+            --secondary: #079992;
+            --accent: #f6b93b;
+            --dark: #2c3e50;
+            --light: #f5f6fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f5f5f5;
+            background-image: url('https://images.unsplash.com/photo-1519817650390-64a93db51149?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            border-bottom: 4px solid var(--accent);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .card-icon {
+            background: linear-gradient(135deg, var(--primary), #076873);
+            color: white;
+            font-size: 1.8rem;
+            padding: 1.2rem;
+            text-align: center;
+            flex: 0 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-icon::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="rgba(255,255,255,0.1)"><path d="M30,50 Q50,30 70,50 Q50,70 30,50"/></svg>');
+            background-size: 60px;
+            opacity: 0.3;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+            flex: 1;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .card-desc {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1.2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #333;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* أنماط خاصة لكل بطاقة */
+        .prayer .card-icon { background: linear-gradient(135deg, #0a3d62, #076873); }
+        .mosque .card-icon { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .qibla .card-icon { background: linear-gradient(135deg, #1abc9c, #16a085); }
+        .azkar .card-icon { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        
+        .prayer .card-title { color: #0a3d62; }
+        .mosque .card-title { color: #3498db; }
+        .qibla .card-title { color: #1abc9c; }
+        .azkar .card-title { color: #e74c3c; }
+        
+        /* محتوى مصغر */
+        .mini-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: rgba(248, 249, 250, 0.9);
+            border-radius: 0 0 12px 12px;
+        }
+        
+        .show-content {
+            max-height: 1000px;
+            padding: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        /* مواقيت الصلاة */
+        .prayer-times-container {
+            overflow-x: auto;
+        }
+        
+        .prayer-times {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .prayer-times th, .prayer-times td {
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+        
+        .prayer-times th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 700;
+        }
+        
+        .prayer-times tr:nth-child(even) {
+            background-color: rgba(249, 249, 249, 0.7);
+        }
+        
+        .prayer-times tr:hover {
+            background-color: rgba(241, 241, 241, 0.7);
+        }
+        
+        .date-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .date-title {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+        
+        .date-btn {
+            background: var(--accent);
+            color: #333;
+            border: none;
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .date-btn:hover {
+            background: #e67e22;
+            transform: scale(1.1);
+        }
+        
+        /* الخريطة */
+        .map-container {
+            height: 250px;
+            background: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ddd;
+            color: #666;
+            font-weight: 700;
+        }
+        
+        /* القبلة */
+        .qibla-container {
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .compass {
+            width: 200px;
+            height: 200px;
+            margin: 1rem auto;
+            background: #f8f9fa;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .compass-arrow {
+            width: 80%;
+            height: 80%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10 L60 50 L50 90 L40 50 Z" fill="%23e74c3c"/></svg>') no-repeat center;
+            background-size: contain;
+            transition: transform 0.5s;
+        }
+        
+        .compass-direction {
+            position: absolute;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .direction-north {
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .direction-south {
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .direction-east {
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+        }
+        
+        .direction-west {
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+        }
+        
+        .qibla-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        /* الأذكار */
+        .azkar-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        .azkar-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .azkar-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .azkar-text {
+            line-height: 1.8;
+        }
+        
+        .azkar-count {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+        
+        /* آية قرآنية */
+        .verse-container {
+            text-align: center;
+            padding: 1rem;
+            margin: 1rem 0;
+            background: rgba(10, 61, 98, 0.1);
+            border-radius: 8px;
+            border-right: 4px solid var(--accent);
+        }
+        
+        .verse-text {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .verse-ref {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            margin-top: 0.5rem;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: rotate(42deg); }
+            20%, 60% { transform: rotate(48deg); }
+            40%, 80% { transform: rotate(38deg); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>ارجع صلي - خدمات الصلاة</h1>
+    </header>
+    
+    <main class="container">
+        <!-- مواقيت الصلاة -->
+        <div class="card prayer" onclick="toggleContent('prayerContent', event)">
+            <div class="card-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="card-content">
+                <h2 class="card-title">مواقيت الصلاة</h2>
+                <p class="card-desc">مواقيت الصلاة اليومية في سمادون</p>
+                <button class="btn">عرض المواقيت</button>
+            </div>
+            <div class="mini-content" id="prayerContent">
+                <div class="date-navigation">
+                    <button class="date-btn" onclick="changeDate(-1, event)"><i class="fas fa-chevron-right"></i></button>
+                    <div class="date-title" id="currentDate">١٠ سبتمبر ٢٠٢٣</div>
+                    <button class="date-btn" onclick="changeDate(1, event)"><i class="fas fa-chevron-left"></i></button>
+                </div>
+                
+                <div class="prayer-times-container">
+                    <table class="prayer-times" id="prayerTimesTable">
+                        <thead>
+                            <tr>
+                                <th>الصلاة</th>
+                                <th>الوقت</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>الفجر</td>
+                                <td id="fajrTime">٠٥:٠٩</td>
+                            </tr>
+                            <tr>
+                                <td>الشروق</td>
+                                <td id="sunriseTime">٠٦:٣٨</td>
+                            </tr>
+                            <tr>
+                                <td>الظهر</td>
+                                <td id="dhuhrTime">١٢:٥٣</td>
+                            </tr>
+                            <tr>
+                                <td>العصر</td>
+                                <td id="asrTime">١٦:٢٥</td>
+                            </tr>
+                            <tr>
+                                <td>المغرب</td>
+                                <td id="maghribTime">١٩:٠٨</td>
+                            </tr>
+                            <tr>
+                                <td>العشاء</td>
+                                <td id="ishaTime">٢٠:٢٧</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="verse-container">
+                    <div class="verse-text" id="verseText">وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ</div>
+                    <div class="verse-ref" id="verseRef">البقرة: 43</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- مواقع المساجد -->
+        <div class="card mosque" onclick="toggleContent('mosqueContent', event)">
+            <div class="card-icon">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="card-content">
+                <h2 class="card-title">دليل المساجد</h2>
+                <p class="card-desc">ابحث عن أقرب مسجد إليك</p>
+                <button class="btn">فتح الخريطة</button>
+            </div>
+            <div class="mini-content" id="mosqueContent">
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        سوف يتم توفير هذه الخدمة قريبًا
+                    </div>
+                </div>
+                
+                <div class="verse-container">
+                    <div class="verse-text">وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ</div>
+                    <div class="verse-ref">فصلت: 33</div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- الأذكار -->
+        <div class="card azkar" onclick="toggleContent('azkarContent', event)">
+            <div class="card-icon">
+                <i class="fas fa-pray"></i>
+            </div>
+            <div class="card-content">
+                <h2 class="card-title">الأذكار اليومية</h2>
+                <p class="card-desc">أذكار الصباح والمساء وبعد الصلاة</p>
+                <button class="btn">قراءة الأذكار</button>
+            </div>
+            <div class="mini-content" id="azkarContent">
+                <div class="azkar-list">
+                    <div class="azkar-item">
+                        <div class="azkar-title">أذكار الصباح</div>
+                        <div class="azkar-text">
+                            أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ:<br>
+                            اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ، لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلاَ يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ، وَلاَ يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ. <span class="azkar-count">١ مرة</span>
+                        </div>
+                    </div>
+                    <div class="azkar-item">
+                        <div class="azkar-title">أذكار المساء</div>
+                        <div class="azkar-text">
+                            أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ:<br>
+                            آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ، كُلٌّ آمَنَ بِاللَّهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ، لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ، وَقَالُوا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ. <span class="azkar-count">١ مرة</span>
+                        </div>
+                    </div>
+                    <div class="azkar-item">
+                        <div class="azkar-title">أذكار بعد الصلاة</div>
+                        <div class="azkar-text">
+                            أَسْتَغْفِرُ اللَّهَ <span class="azkar-count">٣ مرات</span><br>
+                            اللَّهُمَّ أَنْتَ السَّلامُ وَمِنْكَ السَّلامُ، تَبَارَكْتَ يَا ذَا الْجَلالِ وَالإِكْرَامِ.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="verse-container">
+                    <div class="verse-text">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</div>
+                    <div class="verse-ref">البقرة: 152</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // بيانات مواقيت الصلاة (تم تحديثها لشهري سبتمبر وأكتوبر)
+        const prayerTimesData = [
+            { date: "١٠ سبتمبر ٢٠٢٣", fajr: "٠٥:٠٩", sunrise: "٠٦:٣٨", dhuhr: "١٢:٥٣", asr: "١٦:٢٥", maghrib: "١٩:٠٨", isha: "٢٠:٢٧" },
+            { date: "١١ سبتمبر ٢٠٢٣", fajr: "٠٥:١٠", sunrise: "٠٦:٣٨", dhuhr: "١٢:٥٣", asr: "١٦:٢٤", maghrib: "١٩:٠٧", isha: "٢٠:٢٥" },
+            { date: "١٢ سبتمبر ٢٠٢٣", fajr: "٠٥:١١", sunrise: "٠٦:٣٩", dhuhr: "١٢:٥٣", asr: "١٦:٢٣", maghrib: "١٩:٠٥", isha: "٢٠:٢٤" },
+            { date: "١٣ سبتمبر ٢٠٢٣", fajr: "٠٥:١١", sunrise: "٠٦:٤٠", dhuhr: "١٢:٥٢", asr: "١٦:٢٣", maghrib: "١٩:٠٤", isha: "٢٠:٢٢" },
+            { date: "١٤ سبتمبر ٢٠٢٣", fajr: "٠٥:١٢", sunrise: "٠٦:٤٠", dhuhr: "١٢:٥٢", asr: "١٦:٢٢", maghrib: "١٩:٠٣", isha: "٢٠:٢١" },
+            { date: "١٥ سبتمبر ٢٠٢٣", fajr: "٠٥:١٣", sunrise: "٠٦:٤١", dhuhr: "١٢:٥٢", asr: "١٦:٢١", maghrib: "١٩:٠٢", isha: "٢٠:٢٠" },
+            { date: "١٦ سبتمبر ٢٠٢٣", fajr: "٠٥:١٣", sunrise: "٠٦:٤١", dhuhr: "١٢:٥١", asr: "١٦:٢١", maghrib: "١٩:٠٠", isha: "٢٠:١٨" },
+            { date: "١٧ سبتمبر ٢٠٢٣", fajr: "٠٥:١٤", sunrise: "٠٦:٤٢", dhuhr: "١٢:٥١", asr: "١٦:٢٠", maghrib: "١٨:٥٩", isha: "٢٠:١٧" },
+            { date: "١٨ سبتمبر ٢٠٢٣", fajr: "٠٥:١٥", sunrise: "٠٦:٤٢", dhuhr: "١٢:٥٠", asr: "١٦:١٩", maghrib: "١٨:٥٨", isha: "٢٠:١٦" },
+            { date: "١٩ سبتمبر ٢٠٢٣", fajr: "٠٥:١٥", sunrise: "٠٦:٤٣", dhuhr: "١٢:٥٠", asr: "١٦:١٨", maghrib: "١٨:٥٧", isha: "٢٠:١٤" },
+            { date: "٢٠ سبتمبر ٢٠٢٣", fajr: "٠٥:١٦", sunrise: "٠٦:٤٣", dhuhr: "١٢:٥٠", asr: "١٦:١٨", maghrib: "١٨:٥٥", isha: "٢٠:١٣" },
+            { date: "٢١ سبتمبر ٢٠٢٣", fajr: "٠٥:١٧", sunrise: "٠٦:٤٤", dhuhr: "١٢:٤٩", asr: "١٦:١٧", maghrib: "١٨:٥٤", isha: "٢٠:١٢" },
+            { date: "٢٢ سبتمبر ٢٠٢٣", fajr: "٠٥:١٧", sunrise: "٠٦:٤٥", dhuhr: "١٢:٤٩", asr: "١٦:١٦", maghrib: "١٨:٥٣", isha: "٢٠:١٠" },
+            { date: "٢٣ سبتمبر ٢٠٢٣", fajr: "٠٥:١٨", sunrise: "٠٦:٤٥", dhuhr: "١٢:٤٩", asr: "١٦:١٥", maghrib: "١٨:٥١", isha: "٢٠:٠٩" },
+            { date: "٢٤ سبتمبر ٢٠٢٣", fajr: "٠٥:١٩", sunrise: "٠٦:٤٦", dhuhr: "١٢:٤٨", asr: "١٦:١٥", maghrib: "١٨:٥٠", isha: "٢٠:٠٨" },
+            { date: "٢٥ سبتمبر ٢٠٢٣", fajr: "٠٥:١٩", sunrise: "٠٦:٤٦", dhuhr: "١٢:٤٨", asr: "١٦:١٤", maghrib: "١٨:٤٩", isha: "٢٠:٠٦" },
+            { date: "٢٦ سبتمبر ٢٠٢٣", fajr: "٠٥:٢٠", sunrise: "٠٦:٤٧", dhuhr: "١٢:٤٨", asr: "١٦:١٣", maghrib: "١٨:٤٨", isha: "٢٠:٠٥" },
+            { date: "٢٧ سبتمبر ٢٠٢٣", fajr: "٠٥:٢٠", sunrise: "٠٦:٤٧", dhuhr: "١٢:٤٧", asr: "١٦:١٢", maghrib: "١٨:٤٦", isha: "٢٠:٠٤" },
+            { date: "٢٨ سبتمبر ٢٠٢٣", fajr: "٠٥:٢١", sunrise: "٠٦:٤٨", dhuhr: "١٢:٤٧", asr: "١٦:١١", maghrib: "١٨:٤٥", isha: "٢٠:٠٣" },
+            { date: "٢٩ سبتمبر ٢٠٢٣", fajr: "٠٥:٢٢", sunrise: "٠٦:٤٨", dhuhr: "١٢:٤٧", asr: "١٦:١١", maghrib: "١٨:٤٤", isha: "٢٠:٠١" },
+            { date: "٣٠ سبتمبر ٢٠٢٣", fajr: "٠٥:٢٢", sunrise: "٠٦:٤٩", dhuhr: "١٢:٤٦", asr: "١٦:١٠", maghrib: "١٨:٤٣", isha: "٢٠:٠٠" },
+            { date: "١ أكتوبر ٢٠٢٣", fajr: "٠٥:٢٣", sunrise: "٠٦:٥٠", dhuhr: "١٢:٤٦", asr: "١٦:٠٩", maghrib: "١٨:٤١", isha: "١٩:٥٩" },
+            { date: "٢ أكتوبر ٢٠٢٣", fajr: "٠٥:٢٤", sunrise: "٠٦:٥٠", dhuhr: "١٢:٤٦", asr: "١٦:٠٨", maghrib: "١٨:٤٠", isha: "١٩:٥٨" },
+            { date: "٣ أكتوبر ٢٠٢٣", fajr: "٠٥:٢٤", sunrise: "٠٦:٥١", dhuhr: "١٢:٤٥", asr: "١٦:٠٧", maghrib: "١٨:٣٩", isha: "١٩:٥٦" },
+            { date: "٤ أكتوبر ٢٠٢٣", fajr: "٠٥:٢٥", sunrise: "٠٦:٥١", dhuhr: "١٢:٤٥", asr: "١٦:٠٧", maghrib: "١٨:٣٨", isha: "١٩:٥٥" },
+            { date: "٥ أكتوبر ٢٠٢٣", fajr: "٠٥:٢٥", sunrise: "٠٦:٥٢", dhuhr: "١٢:٤٥", asr: "١٦:٠٦", maghrib: "١٨:٣٧", isha: "١٩:٥٤" },
+            { date: "٦ أكتوبر ٢٠٢٣", fajr: "٠٥:٢٦", sunrise: "٠٦:٥٣", dhuhr: "١٢:٤٤", asr: "١٦:٠٥", maghrib: "١٨:٣٥", isha: "١٩:٥٣" },
+            { date: "٧ أكتوبر ٢٠٢٣", fajr: "٠٥:٢٧", sunrise: "٠٦:٥٣", dhuhr: "١٢:٤٤", asr: "١٦:٠٤", maghrib: "١٨:٣٤", isha: "١٩:٥٢" },
+            { date: "٨ أكتوبر ٢٠٢٣", fajr: "٠٥:٢٧", sunrise: "٠٦:٥٤", dhuhr: "١٢:٤٤", asr: "١٦:٠٣", maghrib: "١٨:٣٣", isha: "١٩:٥٠" },
+            { date: "٩ أكتوبر ٢٠٢٣", fajr: "٠٥:٢٨", sunrise: "٠٦:٥٤", dhuhr: "١٢:٤٤", asr: "١٦:٠٣", maghrib: "١٨:٣٢", isha: "١٩:٤٩" }
+        ];
+
+        // آيات قرآنية
+        const verses = [
+            { text: "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ", ref: "البقرة: 43" },
+            { text: "إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا", ref: "النساء: 103" },
+            { text: "قَدْ أَفْلَحَ الْمُؤْمِنُونَ * الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ", ref: "المؤمنون: 1-2" },
+            { text: "وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ", ref: "البقرة: 45" },
+            { text: "حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ وَقُومُوا لِلَّهِ قَانِتِينَ", ref: "البقرة: 238" }
+        ];
+
+        let currentDateIndex = 0;
+
+        // تبديل المحتوى المصغر
+        function toggleContent(id, event) {
+            // إيقاف الانتشار إذا كان الحدث من عنصر داخل البط
+                        if (event) {
+                const clickedElement = event.target;
+                if (!clickedElement.classList.contains('card') && 
+                    !clickedElement.closest('.card-content')) {
+                    return;
+                }
+                event.stopPropagation();
+            }
+            
+            const element = document.getElementById(id);
+            const wasOpen = element.classList.contains('show-content');
+            
+            // إغلاق جميع المحتويات أولاً
+            document.querySelectorAll('.mini-content').forEach(content => {
+                content.classList.remove('show-content');
+            });
+            
+            // فتح المحتوى المطلوب فقط إذا لم يكن مفتوحاً من قبل
+            if (!wasOpen) {
+                element.classList.add('show-content');
+            }
+        }
+        
+        // تغيير التاريخ وعرض مواقيت الصلاة
+        function changeDate(direction, event) {
+            event.stopPropagation(); // إيقاف انتشار الحدث
+            currentDateIndex += direction;
+            
+            // التأكد من عدم تجاوز الحدود
+            if (currentDateIndex < 0) {
+                currentDateIndex = 0;
+                return;
+            }
+            
+            if (currentDateIndex >= prayerTimesData.length) {
+                currentDateIndex = prayerTimesData.length - 1;
+                return;
+            }
+            
+            // تحديث البيانات
+            const currentData = prayerTimesData[currentDateIndex];
+            document.getElementById('currentDate').textContent = currentData.date;
+            document.getElementById('fajrTime').textContent = currentData.fajr;
+            document.getElementById('sunriseTime').textContent = currentData.sunrise;
+            document.getElementById('dhuhrTime').textContent = currentData.dhuhr;
+            document.getElementById('asrTime').textContent = currentData.asr;
+            document.getElementById('maghribTime').textContent = currentData.maghrib;
+            document.getElementById('ishaTime').textContent = currentData.isha;
+            
+            // عرض آية عشوائية
+            showRandomVerse();
+        }
+        
+       
+        // عرض آية عشوائية
+        function showRandomVerse() {
+            const verse = verses[Math.floor(Math.random() * verses.length)];
+
+            // عرض مواقيت اليوم الأول
+            changeDate(0);
+            
+            // بدء محاكاة البوصلة
+            simulateCompass();
+            
+            // عرض آية عشوائية
+            showRandomVerse();
+            
+            // إغلاق المحتويات عند النقر خارج البطاقات
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.card')) {
+                    document.querySelectorAll('.mini-content').forEach(content => {
+                        content.classList.remove('show-content');
+                    });
+                }
+            });
+        };
+        
+        // محاكاة حركة البوصلة (يمكن استبدالها بوظيفة حقيقية)
+        function simulateCompass() {
+            const arrow = document.getElementById('compassArrow');
+            let angle = 0;
+            setInterval(() => {
+                angle = (angle + 1) % 360;
+                if (!arrow.style.transition) {
+                    arrow.style.transform = `rotate(${angle}deg)`;
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>

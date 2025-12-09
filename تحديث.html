@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحديثات - الإصدار 10.0.0 - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --success-color: #27ae60;
+            --info-color: #3498db;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary-color), var(--danger-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .updates-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .update-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 25px;
+            border-right: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .update-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .update-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--accent-color);
+        }
+        
+        .update-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .update-title {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .update-description {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .feature-item {
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+        
+        .feature-text {
+            flex: 1;
+        }
+        
+        /* أنواع التحديثات */
+        .update-new { border-right-color: var(--success-color); }
+        .update-new .update-icon { background-color: var(--success-color); color: white; }
+        
+        .update-improved { border-right-color: var(--info-color); }
+        .update-improved .update-icon { background-color: var(--info-color); color: white; }
+        
+        .update-fixed { border-right-color: var(--warning-color); }
+        .update-fixed .update-icon { background-color: var(--warning-color); color: white; }
+        
+        .update-technical { border-right-color: var(--danger-color); }
+        .update-technical .update-icon { background-color: var(--danger-color); color: white; }
+        
+        .feature-new .feature-icon { background-color: var(--success-color); color: white; }
+        .feature-improved .feature-icon { background-color: var(--info-color); color: white; }
+        .feature-fixed .feature-icon { background-color: var(--warning-color); color: white; }
+        
+        .release-date {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .updates-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .update-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .update-icon {
+                margin-left: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="updates-icon">
+                <i class="fas fa-sync-alt" style="background-color: var(--white); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--primary-color); font-size: 2.5rem; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);"></i>
+            </div>
+            <h1>سجل التحديثات</h1>
+            <p>اكتشف أحدث التحسينات والميزات المضافة إلى تطبيق سمادون بلدنا</p>
+            <div class="version-badge">الإصدار 10.0.0</div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="updates-section">
+            <h2 class="section-title">ماذا جديد في الإصدار 10.0.0؟</h2>
+            
+            <div class="updates-grid">
+                <!-- تحديث التصميم الموحد -->
+                <div class="update-card update-new">
+                    <div class="update-header">
+                        <div class="update-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div>
+                            <h3 class="update-title">تصميم موحد لجميع الصفحات</h3>
+                            <p class="update-description">توحيد التصميم البنفسجي لجميع صفحات التطبيق</p>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li class="feature-item feature-new">
+                            <div class="feature-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="feature-text">تطبيق التصميم البنفسجي على 6 صفحات رئيسية</div>
+                        </li>
+                        <li class="feature-item feature-new">
+                            <div class="feature-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="feature-text">ألوان مميزة لكل فئة من الخدمات</div>
+                        </li>
+                        <li class="feature-item feature-new">
+                            <div class="feature-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="feature-text">تحسين تجربة المستخدم وتصميم متجاوب</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تحديث ميزة البحث -->
+                <div class="update-card update-improved">
+                    <div class="update-header">
+                        <div class="update-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div>
+                            <h3 class="update-title">تحسينات نظام البحث</h3>
+                            <p class="update-description">بحث أسرع وأكثر دقة في جميع الصفحات</p>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li class="feature-item feature-improved">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">بحث متعدد المعايير (الاسم، العنوان، الخدمات)</div>
+                        </li>
+                        <li class="feature-item feature-improved">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">عرض رسالة عند عدم وجود نتائج</div>
+                        </li>
+                        <li class="feature-item feature-improved">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">تحسين أداء البحث وسرعة الاستجابة</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تحديث الاتصال المباشر -->
+                <div class="update-card update-new">
+                    <div class="update-header">
+                        <div class="update-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="update-title">نظام اتصال متكامل</h3>
+                            <p class="update-description">اتصال مباشر وواتساب من داخل التطبيق</p>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li class="feature-item feature-new">
+                            <div class="feature-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="feature-text">أزرار اتصال مباشر برمجية</div>
+                        </li>
+                        <li class="feature-item feature-new">
+                            <div class="feature-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="feature-text">اتصال واتساب بنقرة واحدة</div>
+                        </li>
+                        <li class="feature-item feature-new">
+                            <div class="feature-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="feature-text">دعم أرقام متعددة لكل محل/خدمة</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تحديث التصنيفات -->
+                <div class="update-card update-improved">
+                    <div class="update-header">
+                        <div class="update-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div>
+                            <h3 class="update-title">نظام تصنيف محسن</h3>
+                            <p class="update-description">تصنيف الخدمات بشكل أكثر دقة</p>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li class="feature-item feature-improved">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">ألوان مميزة لكل فئة من الخدمات</div>
+                        </li>
+                        <li class="feature-item feature-improved">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">أيقونات معبرة لكل نوع خدمة</div>
+                        </li>
+                        <li class="feature-item feature-improved">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">تنظيم محسّن للبطاقات والمعلومات</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تحديث الأداء -->
+                <div class="update-card update-technical">
+                    <div class="update-header">
+                        <div class="update-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="update-title">تحسينات الأداء</h3>
+                            <p class="update-description">تحسين سرعة وأداء التطبيق</p>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li class="feature-item feature-improved">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">تحسين وقت تحميل الصفحات</div>
+                        </li>
+                        <li class="feature-item feature-improved">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">تقليل استهلاك الذاكرة</div>
+                        </li>
+                        <li class="feature-item feature-improved">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-text">تحسين استجابة واجهة المستخدم</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تحديث التوافق -->
+                <div class="update-card update-fixed">
+                    <div class="update-header">
+                        <div class="update-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="update-title">تحسين التوافق</h3>
+                            <p class="update-description">تحسين التوافق مع جميع الأجهزة</p>
+                        </div>
+                    </div>
+                    <ul class="features-list">
+                        <li class="feature-item feature-fixed">
+                            <div class="feature-icon">
+                                <i class="fas fa-wrench"></i>
+                            </div>
+                            <div class="feature-text">تحسين التصميم المتجاوب للهواتف</div>
+                        </li>
+                        <li class="feature-item feature-fixed">
+                            <div class="feature-icon">
+                                <i class="fas fa-wrench"></i>
+                            </div>
+                            <div class="feature-text">إصلاح مشاكل العرض في المتصفحات المختلفة</div>
+                        </li>
+                        <li class="feature-item feature-fixed">
+                            <div class="feature-icon">
+                                <i class="fas fa-wrench"></i>
+                            </div>
+                            <div class="feature-text">تحسين تجربة المستخدم على الشاشات الصغيرة</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="release-date">
+                <i class="far fa-calendar-alt"></i> تاريخ الإصدار: 12 سبتمبر 2025
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تأثيرات ظهور العناصر عند التمرير
+        document.addEventListener('DOMContentLoaded', function() {
+            const updateCards = document.querySelectorAll('.update-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            updateCards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

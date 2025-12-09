@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --phone-color: #4CAF50;
+            --computer-color: #2196F3;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('https://images.unsplash.com/photo-1516387938699-a93567ec168e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .services-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .services-types {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .service-type-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .service-type-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .service-type-btn.phone {
+            background: linear-gradient(135deg, var(--phone-color), #3d8b40);
+        }
+        
+        .service-type-btn.computer {
+            background: linear-gradient(135deg, var(--computer-color), #1976d2);
+        }
+        
+        .services-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-right-color: var(--secondary-color);
+        }
+        
+        .service-card.phone {
+            border-right-color: var(--phone-color);
+        }
+        
+        .service-card.computer {
+            border-right-color: var(--computer-color);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+        }
+        
+        .service-card.phone .card-header {
+            background: linear-gradient(135deg, var(--phone-color), #3d8b40);
+        }
+        
+        .service-card.computer .card-header {
+            background: linear-gradient(135deg, var(--computer-color), #1976d2);
+        }
+        
+        .service-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card:hover .service-avatar {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .service-info {
+            flex: 1;
+        }
+        
+        .service-name {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .card-body {
+            padding: 20px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-description {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .service-details {
+            margin-bottom: 20px;
+        }
+        
+        .service-address, .service-schedule {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .service-address i, .service-schedule i {
+            margin-left: 10px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-top: 2px;
+            min-width: 20px;
+        }
+        
+        .service-card.phone .service-address i,
+        .service-card.phone .service-schedule i {
+            color: var(--phone-color);
+        }
+        
+        .service-card.computer .service-address i,
+        .service-card.computer .service-schedule i {
+            color: var(--computer-color);
+        }
+        
+        .service-phone {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .call-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+        }
+        
+        .service-card.phone .call-btn {
+            background: linear-gradient(135deg, var(--phone-color), #3d8b40);
+        }
+        
+        .service-card.computer .call-btn {
+            background: linear-gradient(135deg, var(--computer-color), #1976d2);
+        }
+        
+        .call-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .services-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .services-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .service-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .service-phone {
+                justify-content: center;
+            }
+            
+            .services-types {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>خدمات الهاتف والكمبيوتر في سمادون</h1>
+            <p>اكتشف أفضل خدمات المحمول وخدمات الكمبيوتر في قريتنا</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="services-section" id="servicesSection">
+            <h2 class="section-title">
+                <i class="fas fa-tools"></i> اختر نوع الخدمة
+            </h2>
+            
+            <div class="services-types">
+                <button class="service-type-btn phone" onclick="showServices('phone')">
+                    <i class="fas fa-mobile-alt"></i> خدمات الهاتف
+                </button>
+                <button class="service-type-btn computer" onclick="showServices('computer')">
+                    <i class="fas fa-laptop"></i> خدمات الكمبيوتر
+                </button>
+            </div>
+            
+            <!-- قسم خدمات الهاتف -->
+            <div class="services-list" id="phoneServices">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+            
+            <!-- قسم خدمات الكمبيوتر -->
+            <div class="services-list" id="computerServices" style="display: none;">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات خدمات الهاتف
+        const phoneServicesData = [
+            {
+                name: "عالم الهواتف",
+                phones: ["01102360066"],
+                address: "كوبري الترعه النعناعيه",
+                schedule: "من 10 صباحاً حتى 11 مساءً",
+                description: "خدمات محمول متنوعة"
+            },
+            {
+                name: "توب لاين",
+                phones: ["01003722970"],
+                address: "شارع الجمهوريه بجوار مسجد الدوار",
+                schedule: "من 10 صباحاً حتى 11 مساءً",
+                description: "خدمات محمول متنوعة"
+            },
+            {
+                name: "موبايل برو",
+                phones: ["01148957678"],
+                address: "شارع الجمهوريه",
+                schedule: "",
+                description: "خدمات محمول متنوعة"
+            },
+            {
+                name: "ندى للمحمول",
+                phones: ["01065849479", "01004273483"],
+                address: "شارع الجمهوريه بجوار حلواني اسينات",
+                schedule: "",
+                description: "خدمات محمول متنوعة"
+            },
+            {
+                name: "السكراني لخدمات المحmول",
+                phones: ["01000333992"],
+                address: "شارع الجسر بجوار صيدليه دكتور هاني غنيم",
+                schedule: "من 10 صباحاً hasta 10 مساءً",
+                description: "خدمات محمول متنوعة"
+            },
+            {
+                name: "حوده فون",
+                phones: ["01010141212"],
+                address: "كوبري سبل بجوار صيدليه حسام ابو عمرو",
+                schedule: "",
+                description: "خدمات محمول متنوعة"
+            },
+            {
+                name: "موبايلي",
+                phones: ["01091234417"],
+                address: "شارع الجمهوريه بجوار الحاج يحيى الدمهوجي",
+                schedule: "",
+                description: "خدمات محمول متنوعة"
+            },
+            {
+                name: "Twelve",
+                phones: ["01090154172", "01061865865"],
+                address: "بجوار الوحده الزراعيه",
+                schedule: "",
+                description: "خدمات محمول متنوعة"
+            }
+        ];
+
+        // بيانات خدمات الكمبيوتر
+        const computerServicesData = [
+            {
+                name: "الفارس لخدمات الكمبيوتر",
+                phones: ["01009755499"],
+                address: "اول شارع السوق القديم",
+                schedule: "",
+                description: "صيانة كمبيوتر وبرمجيات"
+            },
+            {
+                name: "ELMagic",
+                phones: ["010010009076"],
+                address: "خلف نادي سيتي سبورت بجوار كوبري النو",
+                schedule: "",
+                description: "صيانة كمبيوتر وبرمجيات"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneServicesList = document.getElementById('phoneServices');
+            const computerServicesList = document.getElementById('computerServices');
+            
+            // عرض جميع الخدمات
+            function showAllServices() {
+                // عرض خدمات الهاتف
+                phoneServicesList.innerHTML = '';
+                phoneServicesData.forEach(service => {
+                    const serviceCard = createServiceCard(service, 'phone');
+                    phoneServicesList.appendChild(serviceCard);
+                });
+                
+                // عرض خدمات الكمبيوتر
+                computerServicesList.innerHTML = '';
+                computerServicesData.forEach(service => {
+                    const serviceCard = createServiceCard(service, 'computer');
+                    computerServicesList.appendChild(serviceCard);
+                });
+            }
+            
+            // إنشاء بطاقة خدمة
+            function createServiceCard(service, type) {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = `service-card ${type}`;
+                
+                // إنشاء أزرار الاتصال لكل رقم
+                let phonesHTML = '';
+                service.phones.forEach(phone => {
+                    phonesHTML += `
+                        <a href="tel:${phone}" 
+                           class="call-btn" 
+                           title="${phone}">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    `;
+                });
+                
+                serviceCard.innerHTML = `
+                    <div class="card-header">
+                        <div class="service-avatar">
+                            <i class="fas ${type === 'phone' ? 'fa-mobile-alt' : 'fa-laptop'}"></i>
+                        </div>
+                        <div class="service-info">
+                            <h3 class="service-name">${service.name}</h3>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="service-description">${service.description}</p>
+                        <div class="service-details">
+                            <div class="service-address">
+                                <i class="fas fa-map-marker-alt"></i> ${service.address}
+                            </div>
+                            ${service.schedule ? `
+                            <div class="service-schedule">
+                                <i class="fas fa-clock"></i> ${service.schedule}
+                            </div>
+                            ` : ''}
+                        </div>
+                        <div class="service-phone">
+                            ${phonesHTML}
+                        </div>
+                    </div>
+                `;
+                return serviceCard;
+            }
+            
+            // عرض الخدمات عند تحميل الصفحة
+            showAllServices();
+        });
+        
+        // عرض الخدمات حسب النوع
+        function showServices(type) {
+            const phoneServices = document.getElementById('phoneServices');
+            const computerServices = document.getElementById('computerServices');
+            
+            if (type === 'phone') {
+                phoneServices.style.display = 'grid';
+                computerServices.style.display = 'none';
+            } else if (type === 'computer') {
+                phoneServices.style.display = 'none';
+                computerServices.style.display = 'grid';
+            }
+        }
+    </script>
+</body>
+</html>

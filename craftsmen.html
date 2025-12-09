@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصنايعية - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .craftsmen-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 3rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .craftsmen-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .craftsman-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .craftsman-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+        }
+        
+        .craftsman-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .craftsman-card:hover .craftsman-avatar {
+            transform: scale(1.05);
+        }
+        
+        .craftsman-info {
+            flex: 1;
+        }
+        
+        .craftsman-name {
+            font-size: 1.4rem;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .craftsman-specialty {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-body {
+            padding: 20px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .craftsman-phone {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .phone-number {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            direction: ltr;
+            text-align: left;
+            font-weight: 500;
+            background: rgba(142, 68, 173, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        .call-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            box-shadow: 0 4px 10px rgba(142, 68, 173, 0.3);
+        }
+        
+        .call-btn:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--button-hover));
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(243, 156, 18, 0.4);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            display: none;
+            font-size: 1.1rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        /* تأثيرات للبطاقات حسب التخصص */
+        .blacksmith .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .carpenter .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .plumber .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .painter .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .electrician .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .marble .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .ceramic .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .gypsum .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .ac .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .stove .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .satellite .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        .tv .card-header { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+        
+        /* أيقونات التخصصات */
+        .blacksmith .craftsman-avatar i { content: "\f6e3"; }
+        .carpenter .craftsman-avatar i { content: "\f6c0"; }
+        .plumber .craftsman-avatar i { content: "\f453"; }
+        .painter .craftsman-avatar i { content: "\f5aa"; }
+        .electrician .craftsman-avatar i { content: "\f0e7"; }
+        .marble .craftsman-avatar i { content: "\f3c8"; }
+        .ceramic .craftsman-avatar i { content: "\f53f"; }
+        .gypsum .craftsman-avatar i { content: "\f009"; }
+        .ac .craftsman-avatar i { content: "\f2cb"; }
+        .stove .craftsman-avatar i { content: "\f46a"; }
+        .satellite .craftsman-avatar i { content: "\f7c2"; }
+        .tv .craftsman-avatar i { content: "\f26c"; }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .craftsmen-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .craftsmen-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .craftsman-avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+            
+            .craftsman-phone {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .phone-number {
+                text-align: center;
+                direction: rtl;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>صنايعية قرية سمادون</h1>
+            <p>دليل متكامل لجميع الصنايعية المهرة المتاحين لخدمتكم</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="craftsmen-section" id="craftsmenSection">
+            <h2 class="section-title">
+                <i class="fas fa-tools"></i> جميع الصنايعية
+            </h2>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="craftsmanSearch" placeholder="ابحث عن صنايعي...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <p>لا توجد نتائج مطابقة للبحث</p>
+            </div>
+            
+            <div class="craftsmen-list" id="craftsmenList">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الصنايعية
+        const craftsmenData = [
+            {
+                name: "محمود زايد",
+                phone: "01066285277",
+                specialty: "blacksmith",
+                specialtyName: "حداد"
+            },
+            {
+                name: "محمد",
+                phone: "01061581639",
+                specialty: "carpenter",
+                specialtyName: "نجار"
+            },
+
+             {
+                name: "علي محمد فرج",
+                phone: "01011439101",
+                specialty: "carpenter",
+                specialtyName: "نجار"
+            },
+
+            {
+                name: "خالد",
+                phone: "01009132867",
+                specialty: "carpenter",
+                specialtyName: "نجار"
+            },
+
+             {
+                name: "فرج اشرف السرجي",
+                phone: "01155797190",
+                specialty: "carpenter",
+                specialtyName: "نجار"
+            },
+
+            {
+                name: "محمود حبيب",
+                phone: "01024208146",
+                specialty: "plumber",
+                specialtyName: "سباك"
+            },
+            {
+                name: "أحمد ماهر العطار",
+                phone: "01097973125",
+                specialty: "plumber",
+                specialtyName: "سباك"
+            },
+            
+            {
+                name: "محمود رمضان شحات الفار",
+                phone: "01065039056",
+                specialty: "plumber",
+                specialtyName: "سباك"
+            },
+
+            {
+                name: "مختار خليف",
+                phone: "01094882803",
+                specialty: "painter",
+                specialtyName: "نقاش"
+            },
+            {
+                name: "إسلام منتصر",
+                phone: "01093434409",
+                specialty: "painter",
+                specialtyName: "نقاش"
+            },
+            {
+                name: "محمد فارس",
+                phone: "01008672080",
+                specialty: "electrician",
+                specialtyName: "كهربائي"
+            },
+            {
+                name: "محمد عبد العزيز غنيم",
+                phone: "01221552249",
+                specialty: "electrician",
+                specialtyName: "كهربائي"
+            },
+            {
+                name: "حسن منير أبو زيد",
+                phone: "01102160948",
+                specialty: "electrician",
+                specialtyName: "كهربائي"
+            },
+            {
+                name: "الفارس رامي عز الدين",
+                phone: "01060926467",
+                specialty: "electrician",
+                specialtyName: "كهربائي"
+            },
+            {
+                name: "أشرف الفار",
+                phone: "01001471757",
+                specialty: "marble",
+                specialtyName: "صنايعي رخام"
+            },
+            {
+                name: "وليد الفار",
+                phone: "01065065086",
+                specialty: "marble",
+                specialtyName: "صنايعي رخام"
+            },
+            {
+                name: "أنس الخولي",
+                phone: "01011465186",
+                specialty: "ceramic",
+                specialtyName: "صنايعي سيراميك"
+            },
+            {
+                name: "علي خالد",
+                phone: "01002091992",
+                specialty: "ceramic",
+                specialtyName: "صنايعي سيراميك"
+            },
+            {
+                name: "عبد الرحمن أبو حسن",
+                phone: "01061453303",
+                specialty: "ceramic",
+                specialtyName: "صنايعي سيراميك"
+            },
+            {
+                name: "تامر",
+                phone: "01007203825",
+                specialty: "gypsum",
+                specialtyName: "جبس امبورد"
+            },
+            {
+                name: "أحمد حبيب",
+                phone: "01062122131",
+                specialty: "gypsum",
+                specialtyName: "جبس امبورد"
+            },
+            {
+                name: "محمود رجب أبو سالم",
+                phone: "01001617403",
+                specialty: "ac",
+                specialtyName: "تصليح تكييفات والثلاجات"
+            },
+            {
+                name: "عبد الباسط زيدان",
+                phone: "01002653993 - 01551598481",
+                specialty: "ac",
+                specialtyName: "صيانة وتركيب وفك أجهزة تكييف"
+            },
+            {
+                name: "مينا عادل",
+                phone: "01200224382",
+                specialty: "ac",
+                specialtyName: "فني تكييف"
+            },
+            {
+                name: "الاخوة",
+                phone: "01023205452",
+                specialty: "gypsum",
+                specialtyName: "ديكورات جبسية"
+            },
+            {
+                name: "سعيد علي",
+                phone: "01020599003 - 0128868290",
+                specialty: "stove",
+                specialtyName: "تصليح بوتاجازات"
+            },
+            {
+                name: "مصطفى باسم",
+                phone: "01065381044",
+                specialty: "painter",
+                specialtyName: "نقاش"
+            },
+            {
+                name: "حمدان محمد اللمبي",
+                phone: "01093939127 - 01000438212",
+                specialty: "satellite",
+                specialtyName: "تركيب أطباق الدش وشبكات هوائيات وشاشات"
+            },
+            {
+                name: "سمير بدوي",
+                phone: "01014050229",
+                specialty: "tv",
+                specialtyName: "تصليح شاشات (فرعين: عند كوبري النو امام المغسلة - بجوار مقلة المحطة امام محل العصير)"
+            }
+        ];
+
+        // أيقونات التخصصات
+        const specialtyIcons = {
+            blacksmith: "fa-hammer",
+            carpenter: "fa-chair",
+            plumber: "fa-faucet",
+            painter: "fa-paint-roller",
+            electrician: "fa-bolt",
+            marble: "fa-mountain",
+            ceramic: "fa-tile",
+            gypsum: "fa-border-style",
+            ac: "fa-snowflake",
+            stove: "fa-fire-alt",
+            satellite: "fa-satellite-dish",
+            tv: "fa-tv"
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const craftsmenList = document.getElementById('craftsmenList');
+            const craftsmanSearch = document.getElementById('craftsmanSearch');
+            const noResults = document.getElementById('noResults');
+            
+            // عرض جميع الصنايعية
+            function showAllCraftsmen() {
+                craftsmenList.innerHTML = '';
+                craftsmenData.forEach(craftsman => {
+                    const craftsmanCard = document.createElement('div');
+                    craftsmanCard.className = `craftsman-card ${craftsman.specialty}`;
+                    
+                    craftsmanCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="craftsman-avatar">
+                                <i class="fas ${specialtyIcons[craftsman.specialty]}"></i>
+                            </div>
+                            <div class="craftsman-info">
+                                <h3 class="craftsman-name">${craftsman.name}</h3>
+                                <div class="craftsman-specialty">
+                                    <i class="fas ${specialtyIcons[craftsman.specialty]}"></i>
+                                    ${craftsman.specialtyName}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="craftsman-phone">
+                                <span class="phone-number">${craftsman.phone}</span>
+                                <a href="tel:${craftsman.phone.split(' - ')[0]}" class="call-btn">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    craftsmenList.appendChild(craftsmanCard);
+                });
+            }
+            
+            // تصفية الصنايعية حسب البحث
+            function filterCraftsmen() {
+                const searchTerm = craftsmanSearch.value.trim().toLowerCase();
+                const craftsmanCards = craftsmenList.querySelectorAll('.craftsman-card');
+                
+                let visibleCards = 0;
+                
+                craftsmanCards.forEach(card => {
+                    const name = card.querySelector('.craftsman-name').textContent.toLowerCase();
+                    const specialty = card.querySelector('.craftsman-specialty').textContent.toLowerCase();
+                    const phone = card.querySelector('.phone-number').textContent.toLowerCase();
+                    
+                    if (name.includes(searchTerm) || specialty.includes(searchTerm) || phone.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // إظهار رسالة عدم وجود نتائج إذا لزم الأمر
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+            
+            // البحث ضمن الصنايعية
+            craftsmanSearch.addEventListener('input', function() {
+                filterCraftsmen();
+            });
+            
+            // عرض الصنايعية عند تحميل الصفحة
+            showAllCraftsmen();
+        });
+    </script>
+</body>
+</html>

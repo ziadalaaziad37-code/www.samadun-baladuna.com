@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المستشفيات والعيادات - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --hospital-color: #3498db;
+            --clinic-color: #9b59b6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .hospitals-icon {
+            background-color: var(--white);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hospitals-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .hospitals-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .hospital-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .hospital-card.hospital {
+            border-right: 4px solid var(--hospital-color);
+        }
+        
+        .hospital-card.clinic {
+            border-right: 4px solid var(--clinic-color);
+        }
+        
+        .hospital-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--white);
+        }
+        
+        .hospital-card.hospital .card-header {
+            background: linear-gradient(135deg, var(--hospital-color), #2980b9);
+        }
+        
+        .hospital-card.clinic .card-header {
+            background: linear-gradient(135deg, var(--clinic-color), #8e44ad);
+        }
+        
+        .hospital-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hospital-card:hover .hospital-avatar {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .hospital-info {
+            flex: 1;
+        }
+        
+        .hospital-name {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .hospital-type {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-body {
+            padding: 20px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .hospital-details {
+            margin-bottom: 15px;
+        }
+        
+        .hospital-address, .hospital-schedule, .hospital-notes {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .hospital-address i, .hospital-schedule i, .hospital-notes i {
+            margin-left: 10px;
+            font-size: 1.1rem;
+            margin-top: 2px;
+            min-width: 20px;
+        }
+        
+        .hospital-card.hospital .hospital-address i, 
+        .hospital-card.hospital .hospital-schedule i, 
+        .hospital-card.hospital .hospital-notes i {
+            color: var(--hospital-color);
+        }
+        
+        .hospital-card.clinic .hospital-address i, 
+        .hospital-card.clinic .hospital-schedule i, 
+        .hospital-card.clinic .hospital-notes i {
+            color: var(--clinic-color);
+        }
+        
+        .hospital-phone {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .call-btn, .whatsapp-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .call-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .call-btn:hover, .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            display: none;
+            font-size: 1.1rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        /* أيقونات المحلات */
+        .hospital-icon {
+            font-size: 1.2rem;
+        }
+        
+        .working-days {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .hospitals-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .hospitals-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .hospital-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .hospital-phone {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="hospitals-icon">
+                <i class="fas fa-hospital"></i>
+            </div>
+            <h1>المستشفيات والعيادات في سمادون</h1>
+            <p>اكتشف أفضل الخدمات الطبية في قريتنا واحصل على الرعاية الصحية التي تحتاجها</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- قسم المستشفيات والعيادات -->
+        <div class="hospitals-section" id="hospitalsSection">
+            <h2 class="section-title">
+                <i class="fas fa-stethoscope"></i> مراكزنا الطبية
+            </h2>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="hospitalSearch" placeholder="ابحث عن مستشفى أو عيادة...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <p>لا توجد نتائج مطابقة للبحث</p>
+            </div>
+            
+            <div class="hospitals-list" id="hospitalsList">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المستشفيات والعيادات
+        const hospitalsData = [
+            {
+                name: "مستشفى سمادون الخيري",
+                type: "hospital",
+                phones: [
+                    {number: "01021706991", type: "call"}
+                ],
+                address: "سمادون",
+                schedule: "8:30 صباحاً - 10:00 مساءً",
+                notes: "د. أحمد رمضان راضي - يومياً"
+            },
+            {
+                name: "مستشفى الجمعية الشرعية",
+                type: "clinic",
+                phones: [
+                    {number: "01011992293", type: "call"},
+                    {number: "0483426671", type: "call"}
+                ],
+                address: "سمادون",
+                schedule: "5:00 صباحاً - 9:00 مساءً",
+                notes: "د. آية عبد الغني حافظ - السبت والثلاثاء"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const hospitalsList = document.getElementById('hospitalsList');
+            const hospitalSearch = document.getElementById('hospitalSearch');
+            const noResults = document.getElementById('noResults');
+            
+            // عرض جميع المستشفيات والعيادات
+            function showAllHospitals() {
+                hospitalsList.innerHTML = '';
+                
+                if (hospitalsData.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+                
+                hospitalsData.forEach(hospital => {
+                    const hospitalCard = document.createElement('div');
+                    hospitalCard.className = `hospital-card ${hospital.type}`;
+                    
+                    // إنشاء أزرار الاتصال لكل رقم
+                    let phonesHTML = '';
+                    if (hospital.phones) {
+                        hospital.phones.forEach(phone => {
+                            const isWhatsapp = phone.type === 'whatsapp';
+                            phonesHTML += `
+                                <a href="${isWhatsapp ? 'https://wa.me/20' + phone.number : 'tel:' + phone.number}" 
+                                   class="${isWhatsapp ? 'whatsapp-btn' : 'call-btn'}" 
+                                   title="${phone.number}">
+                                    <i class="${isWhatsapp ? 'fab fa-whatsapp' : 'fas fa-phone'}"></i>
+                                </a>
+                            `;
+                        });
+                    }
+                    
+                    // معالجة أيام العمل
+                    let scheduleHTML = '';
+                    if (hospital.schedule) {
+                        if (hospital.schedule.includes('السبت') || hospital.schedule.includes('الثلاثاء')) {
+                            scheduleHTML = `<div class="hospital-schedule"><i class="fas fa-clock"></i> ${hospital.schedule}</div>`;
+                        } else {
+                            scheduleHTML = `<div class="hospital-schedule"><i class="fas fa-clock"></i> ${hospital.schedule} - يومياً</div>`;
+                        }
+                    }
+                    
+                    hospitalCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="hospital-avatar">
+                                <i class="${hospital.type === 'hospital' ? 'fas fa-hospital' : 'fas fa-clinic-medical'}"></i>
+                            </div>
+                            <div class="hospital-info">
+                                <h3 class="hospital-name">${hospital.name}</h3>
+                                <div class="hospital-type">
+                                    <i class="${hospital.type === 'hospital' ? 'fas fa-hospital' : 'fas fa-clinic-medical'} hospital-icon"></i> 
+                                    ${hospital.type === 'hospital' ? 'مستشفى' : 'عيادة'}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="hospital-details">
+                                ${hospital.address ? `<div class="hospital-address"><i class="fas fa-map-marker-alt"></i> ${hospital.address}</div>` : ''}
+                                ${scheduleHTML}
+                                ${hospital.notes ? `<div class="hospital-notes"><i class="fas fa-info-circle"></i> ${hospital.notes}</div>` : ''}
+                            </div>
+                            ${phonesHTML ? `
+                            <div class="hospital-phone">
+                                ${phonesHTML}
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    hospitalsList.appendChild(hospitalCard);
+                });
+            }
+            
+            // تصفية المستشفيات حسب البحث
+            function filterHospitals() {
+                const searchTerm = hospitalSearch.value.trim().toLowerCase();
+                const hospitalCards = hospitalsList.querySelectorAll('.hospital-card');
+                
+                let visibleCards = 0;
+                
+                hospitalCards.forEach(card => {
+                    const name = card.querySelector('.hospital-name').textContent.toLowerCase();
+                    const address = card.querySelector('.hospital-address')?.textContent.toLowerCase() || '';
+                    const notes = card.querySelector('.hospital-notes')?.textContent.toLowerCase() || '';
+                    
+                    if (name.includes(searchTerm) || address.includes(searchTerm) || notes.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // إظهار رسالة عدم وجود نتائج إذا لزم الأمر
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+            
+            // البحث ضمن المستشفيات
+            hospitalSearch.addEventListener('input', function() {
+                filterHospitals();
+            });
+            
+            // عرض المستشفيات عند تحميل الصفحة
+            showAllHospitals();
+        });
+    </script>
+</body>
+</html>

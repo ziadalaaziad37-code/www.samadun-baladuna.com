@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرصة عمل بمصنع ملابس | كبري الترعة النعناعية</title>
+    <style>
+        :root {
+            --main-color: #25605A;
+            --accent-color: #FF6B35;
+            --light-bg: #F8F9FA;
+            --dark-text: #212529;
+            --gray-text: #6C757D;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--main-color);
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        .back-arrow {
+            color: var(--main-color);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+        
+        .back-arrow:hover {
+            transform: translateX(-5px);
+        }
+        
+        main {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            color: var(--main-color);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            padding: 2rem;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .job-title {
+            color: var(--main-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .job-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            color: var(--gray-text);
+        }
+        
+        .detail-item i {
+            margin-left: 0.5rem;
+            color: var(--accent-color);
+        }
+        
+        .job-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .positions-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .position-box {
+            flex: 1;
+            min-width: 250px;
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-right: 4px solid var(--accent-color);
+        }
+        
+        .position-title {
+            color: var(--main-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .position-details {
+            color: var(--gray-text);
+        }
+        
+        .requirements-list {
+            padding-right: 1.5rem;
+        }
+        
+        .requirements-list li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info {
+            background: #f0f8ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-title {
+            color: var(--main-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .contact-title i {
+            color: var(--accent-color);
+        }
+        
+        .contact-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .contact-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--main-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details {
+            flex: 1;
+        }
+        
+        .contact-type {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .contact-value {
+            color: var(--main-color);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .contact-value a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-value a:hover {
+            color: var(--accent-color);
+        }
+        
+        footer {
+            background: var(--main-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .job-details {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .positions-container {
+                flex-direction: column;
+            }
+            
+            .contact-methods {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">فرص <span>عمل</span></div>
+            <nav>
+                <a href="home.html" class="back-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container">
+        <h1 class="section-title">فرص العمل في قرية سمادون</h1>
+        
+        <div class="job-card">
+            <h2 class="job-title">مطلوب عمالة لمصنع ملابس</h2>
+            
+            <div class="job-details">
+                <div class="detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>الموقع: كبري الترعة النعناعية</span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-venus-mars"></i>
+                    <span>النوع: شباب أو بنات</span>
+                </div>
+            </div>
+            
+            <div class="job-description">
+                <p>تعلن إدارة مصنع الملابس عن حاجتها لتعيين عمالة في تخصصات مختلفة للعمل بالمصنع.</p>
+            </div>
+            
+            <div class="positions-container">
+                <div class="position-box">
+                    <h3 class="position-title">صنايعية أوفر</h3>
+                    <div class="position-details">
+                        <p><strong>العدد المطلوب:</strong> 2</p>
+                        <p><strong>المؤهل:</strong> دبلوم أو خارج من التعليم</p>
+                    </div>
+                </div>
+                
+                <div class="position-box">
+                    <h3 class="position-title">كمال تشطيب</h3>
+                    <div class="position-details">
+                        <p><strong>العدد المطلوب:</strong> 5</p>
+                        <p><strong>المؤهل:</strong> دبلوم أو خارج من التعليم</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>الشروط العامة:</h3>
+            <ul class="requirements-list">
+                <li>حاصل على دبلوم أو خارج من التعليم</li>
+                <li>القدرة على العمل بجد والتزام</li>
+                <li>الخبرة في مجال العمل ميزة إضافية</li>
+                <li>الالتزام بمواعيد العمل</li>
+            </ul>
+            
+            <div class="contact-info">
+                <h3 class="contact-title">
+                    <i class="fas fa-headset"></i>
+                    للتواصل والتقديم
+                </h3>
+                
+                <div class="contact-methods">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <div class="contact-type">رقم الهاتف الأول</div>
+                            <div class="contact-value">
+                                <a href="tel:01022904295">01022904295</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <div class="contact-type">رقم الهاتف الثاني</div>
+                            <div class="contact-value">
+                                <a href="tel:01123704464">01123704464</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                جميع الحقوق محفوظة &copy; <span id="year"></span> -  وظائف سمادون بلدنا  
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

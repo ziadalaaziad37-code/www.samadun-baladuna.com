@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات المواصلات - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --section-padding: 2rem 0;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            text-align: right;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: var(--secondary-color);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        /* Transport Types Section */
+        .transport-section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--text-color);
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            background: rgba(142, 68, 173, 0.1);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-icon {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+        
+        .service-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        .service-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .select-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .select-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.3);
+        }
+        
+        /* Train Schedule Section */
+        .train-section {
+            padding: 5rem 0;
+            background: var(--accent-color);
+            display: none;
+        }
+        
+        .schedule-container {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+        }
+        
+        .train-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        .train-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .train-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .train-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .train-table tr:hover {
+            background-color: rgba(142, 68, 173, 0.03);
+        }
+        
+        .destination-cairo {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        .destination-alex {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .telegram-cta {
+            text-align: center;
+            margin: 2rem 0 1.5rem;
+        }
+        
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 25px;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.3);
+        }
+        
+        .telegram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 136, 204, 0.4);
+        }
+        
+        .note {
+            text-align: center;
+            font-style: italic;
+            color: #6c757d;
+            margin-top: 1.5rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1100;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            max-width: 900px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--accent-color);
+        }
+        
+        .close-modal:hover {
+            color: var(--secondary-color);
+            transform: rotate(90deg);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 1.2rem;
+        }
+        
+        .modal-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            border-radius: 3px;
+        }
+        
+        .modal-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .modal-subtitle {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+        
+        .drivers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .driver-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid var(--accent-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .driver-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+        }
+        
+        .driver-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .driver-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            margin: 0 auto 1rem;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .driver-card:hover .driver-avatar {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        .driver-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        .driver-vehicle {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .driver-info {
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(142, 68, 173, 0.3);
+            margin: 0.3rem;
+            font-size: 0.9rem;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(142, 68, 173, 0.4);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 60px;
+            }
+            
+            .hero {
+                min-height: 50vh;
+                padding: 5rem 0 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+                margin: 1rem auto;
+            }
+            
+            .drivers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .train-table {
+                font-size: 0.9rem;
+            }
+            
+            .train-table th, 
+            .train-table td {
+                padding: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .section-title p {
+                font-size: 1rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .train-table {
+                font-size: 0.8rem;
+                min-width: 500px;
+            }
+            
+            .train-table th, 
+            .train-table td {
+                padding: 0.6rem;
+            }
+            
+            .close-modal {
+                top: 10px;
+                left: 10px;
+                width: 35px;
+                height: 35px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                سمادون <span>بلدنا</span>
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>خدمات المواصلات في <span>سمادون</span></h1>
+            <p>اختر نوع المواصلات المناسب لك وتواصل مباشرة مع السائقين</p>
+            <div class="action-buttons">
+                <a href="#transport-services" class="btn btn-primary">
+                    <i class="fas fa-bus"></i> استكشاف الخدمات
+                </a>
+                <a href="#train-schedule" class="btn btn-secondary" onclick="showTrainSchedule()">
+                    <i class="fas fa-train"></i> مواعيد القطارات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="transport-section" id="transport-services">
+        <div class="container">
+            <div class="section-title">
+                <h2>أنواع المواصلات</h2>
+                <p>اختر من بين وسائل المواصلات المتاحة في قريتنا</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- توك توك -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h3 class="service-title">توك توك</h3>
+                    <p class="service-description">مواصلات سريعة داخل القرية</p>
+                    <button class="select-btn" onclick="showDrivers('tuktuk')">عرض السائقين</button>
+                </div>
+
+                <!-- سيارة خاصة -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 class="service-title">سيارات خاصة</h3>
+                    <p class="service-description">رحلات مريحة ومكيفة</p>
+                    <button class="select-btn" onclick="showDrivers('car')">عرض السائقين</button>
+                </div>
+
+                <!-- سوزوكي -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-van-shuttle"></i>
+                    </div>
+                    <h3 class="service-title">سيارة سوزوكي</h3>
+                    <p class="service-description">7 راكب - رحلات مريحة</p>
+                    <button class="select-btn" onclick="showDrivers('suzuki')">عرض السائقين</button>
+                </div>
+
+                <!-- نقل بضائع -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="service-title">نقل بضائع</h3>
+                    <p class="service-description">تروسيكل لنقل الأحمال المناسبة</p>
+                    <button class="select-btn" onclick="showDrivers('truck')">عرض السائقين</button>
+                </div>
+                
+                <!-- لونش إنقاذ -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-pickup"></i>
+                    </div>
+                    <h3 class="service-title">لونش إنقاذ</h3>
+                    <p class="service-description">خدمات الإنقاذ السريع للسيارات</p>
+                    <button class="select-btn" onclick="showDrivers('rescue')">عرض السائقين</button>
+                </div>
+                
+                <!-- قطارات -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                    <h3 class="service-title">مواعيد القطارات</h3>
+                    <p class="service-description">من محطة سمادون</p>
+                    <button class="select-btn" onclick="showTrainSchedule()">عرض المواعيد</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم مواعيد القطارات (مخفي في البداية) -->
+    <section class="train-section" id="train-schedule">
+        <div class="container">
+            <div class="section-title">
+                <h2>مواعيد القطارات من سمادون</h2>
+                <p>اكتشف مواعيد القطارات المتجهة إلى القاهرة والإسكندرية</p>
+            </div>
+            
+            <div class="schedule-container">
+                <div class="table-wrapper">
+                    <table class="train-table">
+                        <thead>
+                            <tr>
+                                <th>رقم القطار</th>
+                                <th>المحطة</th>
+                                <th>وقت الوصول</th>
+                                <th>الوجهة النهائية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>512</td>
+                                <td>سمادون</td>
+                                <td>4:29 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>530</td>
+                                <td>سمادون</td>
+                                <td>5:00 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>532</td>
+                                <td>سمادون</td>
+                                <td>5:50 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>534</td>
+                                <td>سمادون</td>
+                                <td>7:00 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>538</td>
+                                <td>سمادون</td>
+                                <td>7:25 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>540</td>
+                                <td>سمادون</td>
+                                <td>8:36 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>122</td>
+                                <td>سمادون</td>
+                                <td>9:15 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>124</td>
+                                <td>سمادون</td>
+                                <td>10:00 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>544</td>
+                                <td>سمادون</td>
+                                <td>11:35 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>562</td>
+                                <td>سمادون</td>
+                                <td>1:52 م</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>546</td>
+                                <td>سمادون</td>
+                                <td>3:20 م</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>548</td>
+                                <td>سمادون</td>
+                                <td>4:56 م</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>550</td>
+                                <td>سمادون</td>
+                                <td>5:54 م</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>552</td>
+                                <td>سمادون</td>
+                                <td>6:26 م</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>554</td>
+                                <td>سمادون</td>
+                                <td>7:30 م</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>556</td>
+                                <td>سمادون</td>
+                                <td>7:45 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>118</td>
+                                <td>سمادون</td>
+                                <td>9:00 ص</td>
+                                <td class="destination-alex">الإسكندرية</td>
+                            </tr>
+                            <tr>
+                                <td>558</td>
+                                <td>سمادون</td>
+                                <td>10:48 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                            <tr>
+                                <td>560</td>
+                                <td>سمادون</td>
+                                <td>11:55 ص</td>
+                                <td class="destination-cairo">القاهرة</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="telegram-cta">
+                    <a href="https://t.me/+bNjPNUEF4WwyMjg0" class="telegram-btn" target="_blank">
+                        انضم لقناتنا على التليجرام
+                        <i class="fab fa-telegram-plane" style="margin-right: 8px;"></i>
+                    </a>
+                </div>
+                
+                <div class="note">
+                    ملاحظة: هذه المواعيد عرضة للتغيير، يرجى التأكد من المواعيد قبل السفر.
+                    <br>للحصول على التحديثات الفورية، انضم إلى قناتنا على التليجرام.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مودال السائقين -->
+    <div class="modal" id="driversModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">سائقي التوك توك</h3>
+                <p class="modal-subtitle">تواصل مباشرة مع السائق</p>
+            </div>
+            
+            <div class="drivers-grid" id="driversContainer">
+                <!-- سيتم ملؤه بواسطة الجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات السائقين
+        const driversData = {
+            tuktuk: [
+                {
+                    id: 1,
+                    name: "صادق ابو ناجي",
+                    phone: "01044236198",
+                    image: "توك توك.png"
+                },
+                {
+                    id: 2,
+                    name: "محمد اسامه",
+                    phone: "01154525220",
+                    image: "توك توك.png"
+                },
+                {
+                    id: 3,
+                    name: "محمد صبحي",
+                    phone: "01026355149",
+                    image: "توك توك.png"
+                },
+                {
+                    id: 4,
+                    name: "حسني محمد",
+                    phone: "01002089747",
+                    image: "توك توك.png"
+                },
+                {
+                    id: 5,
+                    name: "سمير الفار",
+                    phone: "01011312519",
+                    image: "توك توك.png"
+                },
+                {
+                    id: 6,
+                    name: "محمود ابو ليلة",
+                    phone: "01007600994",
+                    image: "توك توك.png"
+                },
+                {
+                    id: 7,
+                    name: "كريم ابو عيسي",
+                    phone: "01004460942",
+                    image: "توك توك.png"
+                }
+            ],
+            car: [
+                {
+                    id: 1,
+                    name: "حسين محمد",
+                    phone: "01155344164",
+                    whatsapp: "01155344164",
+                    vehicle: "سيارة خاصة + زفاف",
+                    image: "سيارة خاصه.png"
+                },
+                {
+                    id: 2,
+                    name: "عبدالله علي سالم",
+                    phone: "01095114011",
+                    whatsapp: "01095114011",
+                    vehicle: "سيارة ملاكي 7 راكب",
+                    image: "سيارة خاصه.png"
+                },
+                {
+                    id: 3,
+                    name: "محمود الخولي",
+                    phone: "01060941611",
+                    vehicle: "سيارة خاصة مكيفة",
+                    image: "سيارة خاصه.png"
+                },
+                {
+                    id: 4,
+                    name: "منير الدمهوجي",
+                    phone: "01004792441",
+                    vehicle: "سيارة ملاكي 7 راكب",
+                    image: "سيارة خاصه.png"
+                },
+                {
+                    id: 5,
+                    name: "علاء عبدالمنعم ناجي",
+                    phone: "01006223793",
+                    vehicle: "سيارة خاصة (مشاوير وزفاف)",
+                    image: "سيارة خاصه.png"
+                }
+            ],
+            suzuki: [
+                {
+                    id: 1,
+                    name: "عمرو رشدى حماد",
+                    phone: "01280299029",
+                    whatsapp: "01280299029",
+                    vehicle: "سيارة سوزوكي 7 راكب",
+                    image: "سوزوكي.webp"
+                }
+            ],
+            truck: [
+                {
+                    id: 1,
+                    name: "سعيد علي",
+                    phone: "01020599003",
+                    vehicle: "تروسيكل لنقل الأحمال المناسبة",
+                    image: "تروسيكل.png"
+                },
+                {
+                    id: 2,
+                    name: "محمد أحمد",
+                    phone: "01226765001",
+                    vehicle: "تروسيكل لنقل الأحمال المناسبة",
+                    image: "تروسيكل.png"
+                },
+                {
+                    id: 3,
+                    name: "رجب الفوال",
+                    phone: "01095671384",
+                    vehicle: "تروسيكل لنقل الأحمال المناسبة",
+                    image: "تروسيكل.png"
+                },
+                {
+                    id: 4,
+                    name: "وليد احمد فؤاد الشرقاوي",
+                    phone: "01009350820",
+                    vehicle: "تروسيكل لنقل الأحمال المناسبة",
+                    image: "تروسيكل.png"
+                },
+                {
+                    id: 5,
+                    name: "حازم حامد عاطف",
+                    phone: "01094712053",
+                    vehicle: "تروسيكل لنقل الأحمال المناسبة",
+                    image: "تروسيكل.png"
+                },
+                {
+                    id: 6,
+                    name: "محمد عوض السرجي",
+                    phone: "0100412778",
+                    vehicle: "تروسيكل لنقل الأحمال المناسبة",
+                    image: "تروسيكل.png"
+                }
+            ],
+            rescue: [
+                {
+                    id: 1,
+                    name: "احمد للانقاذ السريع",
+                    phone: "01006941319",
+                    phone2: "01227219533",
+                    vehicle: "لونش إنقاذ سريع",
+                    image: "نقل البضائع     .png"
+                }
+            ]
+        };
+
+        // عناوين الأنواع
+        const transportTitles = {
+            tuktuk: "سائقي التوك توك",
+            car: "سائقي السيارات الخاصة",
+            suzuki: "سائقي السوزوكي",
+            truck: "سائقي نقل البضائع",
+            rescue: "سائقي اللونش الإنقاذ"
+        };
+
+        // عرض السائقين في المودال
+        function showDrivers(type) {
+            const modal = document.getElementById('driversModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const driversContainer = document.getElementById('driversContainer');
+            
+            // تعيين العنوان المناسب
+            modalTitle.textContent = transportTitles[type] || 'السائقون';
+            
+            // مسح المحتوى القديم
+            driversContainer.innerHTML = '';
+            
+            // إضافة السائقين الجدد
+            driversData[type].forEach(driver => {
+                const driverCard = document.createElement('div');
+                driverCard.className = 'driver-card';
+                
+                let buttons = '';
+                let vehicleInfo = '';
+                
+                if (driver.vehicle) {
+                    vehicleInfo = `<div class="driver-vehicle">${driver.vehicle}</div>`;
+                }
+                
+                if (type === 'tuktuk') {
+                    buttons = `
+                        <a href="tel:${driver.phone}" class="contact-btn">
+                            <i class="fas fa-phone"></i> ${driver.phone}
+                        </a>
+                    `;
+                } else if (type === 'rescue' && driver.phone2) {
+                    buttons = `
+                        <a href="tel:${driver.phone}" class="contact-btn">
+                            <i class="fas fa-phone"></i> ${driver.phone}
+                        </a>
+                        <a href="tel:${driver.phone2}" class="contact-btn">
+                            <i class="fas fa-phone"></i> ${driver.phone2}
+                        </a>
+                    `;
+                } else {
+                    buttons = `
+                        <a href="tel:${driver.phone}" class="contact-btn">
+                            <i class="fas fa-phone"></i> ${driver.phone}
+                        </a>
+                    `;
+                }
+                
+                driverCard.innerHTML = `
+                    <img src="${driver.image}" alt="سائق ${type}" class="driver-avatar">
+                    <h3 class="driver-name">${driver.name}</h3>
+                    ${vehicleInfo}
+                    <div class="driver-info">
+                        ${buttons}
+                    </div>
+                `;
+                
+                driversContainer.appendChild(driverCard);
+            });
+            
+            // عرض المودال
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // عرض جدول القطارات
+        function showTrainSchedule() {
+            const trainSection = document.getElementById('train-schedule');
+            trainSection.style.display = 'block';
+            
+            // التمرير إلى القسم
+            trainSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // إغلاق المودال
+        function closeModal() {
+            const modal = document.getElementById('driversModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // إغلاق المودال عند النقر خارج المحتوى
+        window.onclick = function(event) {
+            const modal = document.getElementById('driversModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إعداد زر الإغلاق
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+        });
+    </script>
+</body>
+</html>

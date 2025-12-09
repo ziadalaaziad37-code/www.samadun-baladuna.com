@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحلات المتنوعة - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --food-color: #e74c3c;
+            --dairy-color: #3498db;
+            --decoration-color: #9b59b6;
+            --gifts-color: #f39c12;
+            --poultry-color: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .shops-icon {
+            background-color: var(--white);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .shops-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .shops-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .shop-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .shop-card.food {
+            border-right: 4px solid var(--food-color);
+        }
+        
+        .shop-card.dairy {
+            border-right: 4px solid var(--dairy-color);
+        }
+        
+        .shop-card.decoration {
+            border-right: 4px solid var(--decoration-color);
+        }
+        
+        .shop-card.gifts {
+            border-right: 4px solid var(--gifts-color);
+        }
+        
+        .shop-card.poultry {
+            border-right: 4px solid var(--poultry-color);
+        }
+        
+        .shop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--white);
+        }
+        
+        .shop-card.food .card-header {
+            background: linear-gradient(135deg, var(--food-color), #c0392b);
+        }
+        
+        .shop-card.dairy .card-header {
+            background: linear-gradient(135deg, var(--dairy-color), #2980b9);
+        }
+        
+        .shop-card.decoration .card-header {
+            background: linear-gradient(135deg, var(--decoration-color), #8e44ad);
+        }
+        
+        .shop-card.gifts .card-header {
+            background: linear-gradient(135deg, var(--gifts-color), #e67e22);
+        }
+        
+        .shop-card.poultry .card-header {
+            background: linear-gradient(135deg, var(--poultry-color), #219653);
+        }
+        
+        .shop-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .shop-card:hover .shop-avatar {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .shop-info {
+            flex: 1;
+        }
+        
+        .shop-name {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .shop-type {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-body {
+            padding: 20px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .shop-details {
+            margin-bottom: 15px;
+        }
+        
+        .shop-address, .shop-notes, .shop-price {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .shop-address i, .shop-notes i, .shop-price i {
+            margin-left: 10px;
+            font-size: 1.1rem;
+            margin-top: 2px;
+            min-width: 20px;
+        }
+        
+        .shop-card.food .shop-address i, 
+        .shop-card.food .shop-notes i, 
+        .shop-card.food .shop-price i {
+            color: var(--food-color);
+        }
+        
+        .shop-card.dairy .shop-address i, 
+        .shop-card.dairy .shop-notes i, 
+        .shop-card.dairy .shop-price i {
+            color: var(--dairy-color);
+        }
+        
+        .shop-card.decoration .shop-address i, 
+        .shop-card.decoration .shop-notes i, 
+        .shop-card.decoration .shop-price i {
+            color: var(--decoration-color);
+        }
+        
+        .shop-card.gifts .shop-address i, 
+        .shop-card.gifts .shop-notes i, 
+        .shop-card.gifts .shop-price i {
+            color: var(--gifts-color);
+        }
+        
+        .shop-card.poultry .shop-address i, 
+        .shop-card.poultry .shop-notes i, 
+        .shop-card.poultry .shop-price i {
+            color: var(--poultry-color);
+        }
+        
+        .shop-phone {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .call-btn, .whatsapp-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .shop-card.food .call-btn {
+            background: linear-gradient(135deg, var(--food-color), #c0392b);
+        }
+        
+        .shop-card.dairy .call-btn {
+            background: linear-gradient(135deg, var(--dairy-color), #2980b9);
+        }
+        
+        .shop-card.decoration .call-btn {
+            background: linear-gradient(135deg, var(--decoration-color), #8e44ad);
+        }
+        
+        .shop-card.gifts .call-btn {
+            background: linear-gradient(135deg, var(--gifts-color), #e67e22);
+        }
+        
+        .shop-card.poultry .call-btn {
+            background: linear-gradient(135deg, var(--poultry-color), #219653);
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .call-btn:hover, .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            display: none;
+            font-size: 1.1rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        /* أيقونات المحلات */
+        .shop-icon-small {
+            font-size: 1.2rem;
+        }
+        
+        .delivery {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .shops-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .shops-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .shop-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .shop-phone {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="shops-icon">
+                <i class="fas fa-store"></i>
+            </div>
+            <h1>المحلات المتنوعة في سمادون</h1>
+            <p>اكتشف أفضل المحلات والخدمات في قريتنا واحصل على احتياجاتك بسهولة</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- قسم المحلات المتنوعة -->
+        <div class="shops-section" id="shopsSection">
+            <h2 class="section-title">
+                <i class="fas fa-shopping-bag"></i> محلاتنا المحلية
+            </h2>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="shopSearch" placeholder="ابحث عن محل...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <p>لا توجد نتائج مطابقة للبحث</p>
+            </div>
+            
+            <div class="shops-list" id="shopsList">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المحلات المتنوعة
+        const shopsData = [
+            {
+                name: "جزارة الابهة",
+                type: "food",
+                phones: [
+                    {number: "01061795207", type: "call"}
+                ],
+                address: "امام شارع سيدي موسى",
+                notes: "الحاج رجب البرعي"
+            },
+            {
+                name: "ام رويدا للمخبوزات",
+                type: "food",
+                phones: [
+                    {number: "01040889291", type: "call"}
+                ],
+                notes: "جميع انواع المخبوزات - كيلو العيش: 17 جنيه"
+            },
+            {
+                name: "موتزاريلا وميكس",
+                type: "dairy",
+                phones: [
+                    {number: "01065754342", type: "call"},
+                    {number: "01065754342", type: "whatsapp"}
+                ],
+                address: "شارع السوق القديم - جنب معرض الشاذلي للادوات الكهربائية",
+                notes: "خدمة توصيل متاحة"
+            },
+            {
+                name: "ديكوريشن سمادون",
+                type: "decoration",
+                phones: [
+                    {number: "01099248410", type: "call"},
+                    {number: "01005359623", type: "call"}
+                ],
+                notes: "متخصصون في جميع انواع الديكورات"
+            },
+            {
+                name: "بيت الهدايا",
+                type: "decoration",
+                phones: [
+                    {number: "01060329075", type: "call"}
+                ],
+                address: "امام الجمعية الزراعية",
+                notes: "محل مستحضرات تجميل - ميكب - عطور"
+            },
+            {
+                name: "book story wateen",
+                type: "gifts",
+                phones: [
+                    {number: "01147505174", type: "call"}
+                ],
+                notes: "متخصصون في هدايا secret person والكتب والروايات"
+            },
+            {
+                name: "مؤسسة الكابتن للدواجن",
+                type: "poultry",
+                phones: [
+                    {number: "01062182565", type: "call"},
+                    {number: "01062182565", type: "whatsapp"}
+                ],
+                address: "كوبري بدر - أول طريق شنشور",
+                notes: "متخصصون في الدواجن والأعلاف"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const shopsList = document.getElementById('shopsList');
+            const shopSearch = document.getElementById('shopSearch');
+            const noResults = document.getElementById('noResults');
+            
+            // عرض جميع المحلات
+            function showAllShops() {
+                shopsList.innerHTML = '';
+                
+                if (shopsData.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+                
+                shopsData.forEach(shop => {
+                    const shopCard = document.createElement('div');
+                    shopCard.className = `shop-card ${shop.type}`;
+                    
+                    // إنشاء أزرار الاتصال لكل رقم
+                    let phonesHTML = '';
+                    if (shop.phones) {
+                        shop.phones.forEach(phone => {
+                            const isWhatsapp = phone.type === 'whatsapp';
+                            phonesHTML += `
+                                <a href="${isWhatsapp ? 'https://wa.me/20' + phone.number : 'tel:' + phone.number}" 
+                                   class="${isWhatsapp ? 'whatsapp-btn' : 'call-btn'}" 
+                                   title="${phone.number}">
+                                    <i class="${isWhatsapp ? 'fab fa-whatsapp' : 'fas fa-phone'}"></i>
+                                </a>
+                            `;
+                        });
+                    }
+                    
+                    // تحديد الأيقونة المناسبة حسب النوع
+                    let iconClass = '';
+                    switch(shop.type) {
+                        case 'food':
+                            iconClass = shop.name.includes('جزارة') ? 'fas fa-drumstick-bite' : 'fas fa-bread-slice';
+                            break;
+                        case 'dairy':
+                            iconClass = 'fas fa-cheese';
+                            break;
+                        case 'decoration':
+                            iconClass = shop.name.includes('بيت الهدايا') ? 'fas fa-gift' : 'fas fa-couch';
+                            break;
+                        case 'gifts':
+                            iconClass = 'fas fa-gift';
+                            break;
+                        case 'poultry':
+                            iconClass = 'fas fa-egg';
+                            break;
+                        default:
+                            iconClass = 'fas fa-store';
+                    }
+                    
+                    // تحديد نوع المحل للعرض
+                    let shopTypeText = '';
+                    switch(shop.type) {
+                        case 'food':
+                            shopTypeText = 'مطعم / أطعمة';
+                            break;
+                        case 'dairy':
+                            shopTypeText = 'منتجات ألبان';
+                            break;
+                        case 'decoration':
+                            shopTypeText = 'ديكور / هدايا';
+                            break;
+                        case 'gifts':
+                            shopTypeText = 'هدايا وكتب';
+                            break;
+                        case 'poultry':
+                            shopTypeText = 'دواجن وأعلاف';
+                            break;
+                        default:
+                            shopTypeText = 'محل';
+                    }
+                    
+                    shopCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="shop-avatar">
+                                <i class="${iconClass}"></i>
+                            </div>
+                            <div class="shop-info">
+                                <h3 class="shop-name">${shop.name}</h3>
+                                <div class="shop-type">
+                                    <i class="${iconClass} shop-icon-small"></i> 
+                                    ${shopTypeText}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="shop-details">
+                                ${shop.address ? `<div class="shop-address"><i class="fas fa-map-marker-alt"></i> ${shop.address}</div>` : ''}
+                                ${shop.notes ? `<div class="shop-notes"><i class="fas fa-info-circle"></i> ${shop.notes}</div>` : ''}
+                            </div>
+                            ${phonesHTML ? `
+                            <div class="shop-phone">
+                                ${phonesHTML}
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    shopsList.appendChild(shopCard);
+                });
+            }
+            
+            // تصفية المحلات حسب البحث
+            function filterShops() {
+                const searchTerm = shopSearch.value.trim().toLowerCase();
+                const shopCards = shopsList.querySelectorAll('.shop-card');
+                
+                let visibleCards = 0;
+                
+                shopCards.forEach(card => {
+                    const name = card.querySelector('.shop-name').textContent.toLowerCase();
+                    const address = card.querySelector('.shop-address')?.textContent.toLowerCase() || '';
+                    const notes = card.querySelector('.shop-notes')?.textContent.toLowerCase() || '';
+                    
+                    if (name.includes(searchTerm) || address.includes(searchTerm) || notes.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // إظهار رسالة عدم وجود نتائج إذا لزم الأمر
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+            
+            // البحث ضمن المحلات
+            shopSearch.addEventListener('input', function() {
+                filterShops();
+            });
+            
+            // عرض المحلات عند تحميل الصفحة
+            showAllShops();
+        });
+    </script>
+</body>
+</html>

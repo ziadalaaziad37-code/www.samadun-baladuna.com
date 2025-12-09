@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصالات الرياضية - سمadون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --gym-color: #3498db;
+            --swimming-color: #00BCD4;
+            --fitness-color: #E91E63;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .gym-icon {
+            background-color: var(--white);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gym-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+        
+        .category-tab {
+            padding: 10px 20px;
+            background-color: var(--white);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(142, 68, 173, 0.3);
+        }
+        
+        .category-tab:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .gyms-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .gym-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border-right: 4px solid var(--gym-color);
+        }
+        
+        .gym-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, var(--gym-color), #2980b9);
+            color: var(--white);
+        }
+        
+        .gym-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gym-card:hover .gym-avatar {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .gym-info {
+            flex: 1;
+        }
+        
+        .gym-name {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .gym-type {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-body {
+            padding: 20px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .gym-details {
+            margin-bottom: 15px;
+        }
+        
+        .gym-address, .gym-schedule, .gym-notes {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .gym-address i, .gym-schedule i, .gym-notes i {
+            margin-left: 10px;
+            color: var(--gym-color);
+            font-size: 1.1rem;
+            margin-top: 2px;
+            min-width: 20px;
+        }
+        
+        .working-hours {
+            background-color: #f8f9fa;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .working-hours p {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .working-hours .day {
+            font-weight: bold;
+        }
+        
+        .gym-phone {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .call-btn, .whatsapp-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .call-btn {
+            background: linear-gradient(135deg, var(--gym-color), #2980b9);
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .call-btn:hover, .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            display: none;
+            font-size: 1.1rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        /* تأثيرات للبطاقات حسب النوع */
+        .gym-card.swimming {
+            border-right-color: var(--swimming-color);
+        }
+        
+        .gym-card.swimming .card-header {
+            background: linear-gradient(135deg, var(--swimming-color), #0097a7);
+        }
+        
+        .gym-card.swimming .call-btn {
+            background: linear-gradient(135deg, var(--swimming-color), #0097a7);
+        }
+        
+        .gym-card.fitness {
+            border-right-color: var(--fitness-color);
+        }
+        
+        .gym-card.fitness .card-header {
+            background: linear-gradient(135deg, var(--fitness-color), #c2185b);
+        }
+        
+        .gym-card.fitness .call-btn {
+            background: linear-gradient(135deg, var(--fitness-color), #c2185b);
+        }
+        
+        /* أيقونات الصالات */
+        .gym-icon-type {
+            font-size: 1.2rem;
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .gyms-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .gyms-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .gym-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .gym-phone {
+                justify-content: center;
+            }
+            
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="gym-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+            <h1>الصالات الرياضية في سمادون</h1>
+            <p>اكتشف أفضل صالات الجيم ومراكز التدريب في قريتنا</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- قسم الصالات الرياضية -->
+        <div class="gym-section" id="gymSection">
+            <h2 class="section-title">
+                <i class="fas fa-running"></i> مراكز التدريب والصالات الرياضية
+            </h2>
+            
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="all">الكل</div>
+                <div class="category-tab" data-category="gym">صالات رياضية</div>
+                <div class="category-tab" data-category="swimming">سباحة</div>
+                <div class="category-tab" data-category="fitness">لياقة بدنية</div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="gymSearch" placeholder="ابحث عن صالة رياضية...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <p>لا توجد نتائج مطابقة للبحث</p>
+            </div>
+            
+            <div class="gyms-list" id="gymsList">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الصالات الرياضية
+        const gymsData = [
+            {
+                name: "OLYMPLA GYM",
+                phones: [
+                    {number: "01019439903", type: "call"},
+                    {number: "01124172467", type: "call"}
+                ],
+                type: "gym",
+                address: "بجوار كفر هجرس",
+                schedule: "من 1 ظهراً حتى 12 مساءً",
+                notes: "صالة ألعاب رياضية متكاملة"
+            },
+            {
+                name: "ONE MORE GYM",
+                phones: [
+                    {number: "01282394061", type: "call"}
+                ],
+                type: "fitness",
+                address: "شارع المدرسة الاعدادية بجوار المدرسة",
+                schedule: "سيدات: من 9 صباحاً حتى 3 عصراً | رجالي: من 3 عصراً حتى 12 مساءً",
+                notes: "مركز متخصص لتخسيس الوزن"
+            },
+            {
+                name: "أكادمية نيولايف للسباحة",
+                phones: [
+                    {number: "01143567925", type: "call"}
+                ],
+                type: "swimming",
+                address: "بجوار المدرسة التجريبية",
+                schedule: "من 9 صباحاً حتى 9 مساءً",
+                notes: "تعليم السباحة لجميع الأعمار"
+            }
+        ];
+
+        const gymTypeNames = {
+            gym: "صالة رياضية",
+            swimming: "سباحة",
+            fitness: "لياقة بدنية"
+        };
+
+        const gymTypeIcons = {
+            gym: "fa-dumbbell",
+            swimming: "fa-swimmer",
+            fitness: "fa-running"
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const gymsList = document.getElementById('gymsList');
+            const gymSearch = document.getElementById('gymSearch');
+            const noResults = document.getElementById('noResults');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            
+            // عرض جميع الصالات
+            function showAllGyms(category = 'all') {
+                gymsList.innerHTML = '';
+                let filteredGyms = gymsData;
+                
+                if (category !== 'all') {
+                    filteredGyms = gymsData.filter(gym => gym.type === category);
+                }
+                
+                if (filteredGyms.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+                
+                filteredGyms.forEach(gym => {
+                    const gymCard = document.createElement('div');
+                    gymCard.className = `gym-card ${gym.type}`;
+                    
+                    // إنشاء أزرار الاتصال لكل رقم
+                    let phonesHTML = '';
+                    if (gym.phones) {
+                        gym.phones.forEach(phone => {
+                            const isWhatsapp = phone.type === 'whatsapp';
+                            phonesHTML += `
+                                <a href="${isWhatsapp ? 'https://wa.me/20' + phone.number : 'tel:' + phone.number}" 
+                                   class="${isWhatsapp ? 'whatsapp-btn' : 'call-btn'}" 
+                                   title="${phone.number}">
+                                    <i class="${isWhatsapp ? 'fab fa-whatsapp' : 'fas fa-phone'}"></i>
+                                </a>
+                            `;
+                        });
+                    }
+                    
+                    // تحويل الجدول الزمني إلى تنسيق مناسب
+                    let scheduleHTML = '';
+                    if (gym.schedule) {
+                        if (gym.schedule.includes('|')) {
+                            // إذا كان هناك جدولان منفصلان (سيدات/رجالي)
+                            const schedules = gym.schedule.split('|');
+                            scheduleHTML = `
+                                <div class="working-hours">
+                                    ${schedules.map(s => `<p>${s.trim()}</p>`).join('')}
+                                </div>
+                            `;
+                        } else {
+                            scheduleHTML = `<div class="gym-schedule"><i class="fas fa-clock"></i> ${gym.schedule}</div>`;
+                        }
+                    }
+                    
+                    gymCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="gym-avatar">
+                                <i class="fas ${gymTypeIcons[gym.type]}"></i>
+                            </div>
+                            <div class="gym-info">
+                                <h3 class="gym-name">${gym.name}</h3>
+                                <div class="gym-type">
+                                    <i class="fas ${gymTypeIcons[gym.type]} gym-icon-type"></i> ${gymTypeNames[gym.type]}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="gym-details">
+                                ${gym.address ? `<div class="gym-address"><i class="fas fa-map-marker-alt"></i> ${gym.address}</div>` : ''}
+                                ${scheduleHTML}
+                                ${gym.notes ? `<div class="gym-notes"><i class="fas fa-info-circle"></i> ${gym.notes}</div>` : ''}
+                            </div>
+                            ${phonesHTML ? `
+                            <div class="gym-phone">
+                                ${phonesHTML}
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    gymsList.appendChild(gymCard);
+                });
+            }
+            
+            // تصفية الصالات حسب البحث
+            function filterGyms() {
+                const searchTerm = gymSearch.value.trim().toLowerCase();
+                const gymCards = gymsList.querySelectorAll('.gym-card');
+                
+                let visibleCards = 0;
+                
+                gymCards.forEach(card => {
+                    const name = card.querySelector('.gym-name').textContent.toLowerCase();
+                    const type = card.querySelector('.gym-type').textContent.toLowerCase();
+                    const address = card.querySelector('.gym-address')?.textContent.toLowerCase() || '';
+                    const notes = card.querySelector('.gym-notes')?.textContent.toLowerCase() || '';
+                    
+                    if (name.includes(searchTerm) || type.includes(searchTerm) || 
+                        address.includes(searchTerm) || notes.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // إظهار رسالة عدم وجود نتائج إذا لزم الأمر
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+            
+            // تغيير التبويب النشط
+            function setActiveTab(tab) {
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            }
+            
+            // البحث ضمن الصالات
+            gymSearch.addEventListener('input', function() {
+                filterGyms();
+            });
+            
+            // تغيير التصنيف عند النقر على التبويب
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    setActiveTab(this);
+                    showAllGyms(this.dataset.category);
+                });
+            });
+            
+            // عرض الصالات عند تحميل الصفحة
+            showAllGyms();
+        });
+    </script>
+</body>
+</html>

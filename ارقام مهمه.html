@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأرقام الهامة - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --emergency-color: #e74c3c;
+            --health-color: #3498db;
+            --police-color: #2c3e50;
+            --utility-color: #f39c12;
+            --rescue-color: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-left: auto;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .emergency-icon {
+            background-color: var(--white);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .emergency-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+        
+        .category-tab {
+            padding: 10px 20px;
+            background-color: var(--white);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(142, 68, 173, 0.3);
+        }
+        
+        .category-tab:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .numbers-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .number-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .number-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+        }
+        
+        .number-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .number-card:hover .number-avatar {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .number-info {
+            flex: 1;
+        }
+        
+        .number-name {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .number-type {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-body {
+            padding: 20px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .number-details {
+            margin-bottom: 15px;
+        }
+        
+        .number-description {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .number-description i {
+            margin-left: 10px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-top: 2px;
+            min-width: 20px;
+        }
+        
+        .number-phone {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .call-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .call-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            display: none;
+            font-size: 1.1rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        /* تأثيرات للبطاقات حسب النوع */
+        .number-card.emergency {
+            border-right-color: var(--emergency-color);
+        }
+        
+        .number-card.emergency .card-header {
+            background: linear-gradient(135deg, var(--emergency-color), #c0392b);
+        }
+        
+        .number-card.emergency .call-btn {
+            background: linear-gradient(135deg, var(--emergency-color), #c0392b);
+        }
+        
+        .number-card.health {
+            border-right-color: var(--health-color);
+        }
+        
+        .number-card.health .card-header {
+            background: linear-gradient(135deg, var(--health-color), #2980b9);
+        }
+        
+        .number-card.health .call-btn {
+            background: linear-gradient(135deg, var(--health-color), #2980b9);
+        }
+        
+        .number-card.police {
+            border-right-color: var(--police-color);
+        }
+        
+        .number-card.police .card-header {
+            background: linear-gradient(135deg, var(--police-color), #1a252f);
+        }
+        
+        .number-card.police .call-btn {
+            background: linear-gradient(135deg, var(--police-color), #1a252f);
+        }
+        
+        .number-card.utility {
+            border-right-color: var(--utility-color);
+        }
+        
+        .number-card.utility .card-header {
+            background: linear-gradient(135deg, var(--utility-color), #e67e22);
+        }
+        
+        .number-card.utility .call-btn {
+            background: linear-gradient(135deg, var(--utility-color), #e67e22);
+        }
+        
+        .number-card.rescue {
+            border-right-color: var(--rescue-color);
+        }
+        
+        .number-card.rescue .card-header {
+            background: linear-gradient(135deg, var(--rescue-color), #219653);
+        }
+        
+        .number-card.rescue .call-btn {
+            background: linear-gradient(135deg, var(--rescue-color), #219653);
+        }
+        
+        /* أيقونات الأرقام */
+        .number-icon {
+            font-size: 1.2rem;
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .numbers-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .numbers-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .number-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .number-phone {
+                justify-content: center;
+            }
+            
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="emergency-icon">
+                <i class="fas fa-phone-alt"></i>
+            </div>
+            <h1>الأرقام الهامة في سمادون</h1>
+            <p>احتفظ بهذه الأرقام للطوارئ والخدمات الأساسية التي قد تحتاجها في أي وقت</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- قسم الأرقام الهامة -->
+        <div class="emergency-section" id="emergencySection">
+            <h2 class="section-title">
+                <i class="fas fa-exclamation-circle"></i> أرقام الطوارئ والخدمات
+            </h2>
+            
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="all">الكل</div>
+                <div class="category-tab" data-category="emergency">طوارئ</div>
+                <div class="category-tab" data-category="police">شرطة</div>
+                <div class="category-tab" data-category="health">صحة</div>
+                <div class="category-tab" data-category="utility">مرافق</div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="numberSearch" placeholder="ابحث عن رقم هام...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <p>لا توجد نتائج مطابقة للبحث</p>
+            </div>
+            
+            <div class="numbers-list" id="numbersList">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأرقام الهامة
+        const numbersData = [
+            {
+                name: "خدمة الإنقاذ السريع",
+                number: "0121110000",
+                type: "rescue",
+                description: "للطوارئ على الطرق السريعة"
+            },
+            {
+                name: "مديرية الأمن",
+                number: "13",
+                type: "police",
+                description: "للتواصل مع مديرية الأمن"
+            },
+            {
+                name: "طوارئ الكهرباء",
+                number: "121",
+                type: "utility",
+                description: "لحالات انقطاع التيار الكهربائي"
+            },
+            {
+                name: "شرطة النجدة",
+                number: "122",
+                type: "police",
+                description: "للتبليغ عن الجرائم والحوادث"
+            },
+            {
+                name: "طوارئ المياه",
+                number: "125",
+                type: "utility",
+                description: "لحالات انقطاع المياه أو التسربات"
+            },
+            {
+                name: "إسعاف مركزية",
+                number: "123",
+                type: "emergency",
+                description: "للطوارئ الطبية"
+            },
+            {
+                name: "طوارئ الغاز الطبيعي",
+                number: "129",
+                type: "utility",
+                description: "لحالات تسرب الغاز"
+            },
+            {
+                name: "رقم الصحة",
+                number: "1370",
+                type: "health",
+                description: "للاستفسارات الصحية"
+            },
+            {
+                name: "رقم المطافي",
+                number: "180",
+                type: "emergency",
+                description: "للإبلاغ عن الحرائق"
+            },
+            {
+                name: "مكافحة الإدمان",
+                number: "16023",
+                type: "health",
+                description: "للإبلاغ عن حالات الإدمان"
+            }
+        ];
+
+        const numberTypeNames = {
+            emergency: "طوارئ",
+            police: "شرطة",
+            health: "صحة",
+            utility: "مرافق",
+            rescue: "إنقاذ"
+        };
+
+        const numberTypeIcons = {
+            emergency: "fa-ambulance",
+            police: "fa-shield-alt",
+            health: "fa-hospital",
+            utility: "fa-tools",
+            rescue: "fa-life-ring"
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const numbersList = document.getElementById('numbersList');
+            const numberSearch = document.getElementById('numberSearch');
+            const noResults = document.getElementById('noResults');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            
+            // عرض جميع الأرقام
+            function showAllNumbers(category = 'all') {
+                numbersList.innerHTML = '';
+                let filteredNumbers = numbersData;
+                
+                if (category !== 'all') {
+                    filteredNumbers = numbersData.filter(num => num.type === category);
+                }
+                
+                if (filteredNumbers.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+                
+                filteredNumbers.forEach(num => {
+                    const numberCard = document.createElement('div');
+                    numberCard.className = `number-card ${num.type}`;
+                    
+                    numberCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="number-avatar">
+                                <i class="fas ${numberTypeIcons[num.type]}"></i>
+                            </div>
+                            <div class="number-info">
+                                <h3 class="number-name">${num.name}</h3>
+                                <div class="number-type">
+                                    <i class="fas ${numberTypeIcons[num.type]} number-icon"></i> ${numberTypeNames[num.type]}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="number-details">
+                                <div class="number-description">
+                                    <i class="fas fa-phone"></i> ${num.number}
+                                </div>
+                                <div class="number-description">
+                                    <i class="fas fa-info-circle"></i> ${num.description}
+                                </div>
+                            </div>
+                            <div class="number-phone">
+                                <a href="tel:${num.number}" class="call-btn">
+                                    <i class="fas fa-phone"></i> اتصل الآن
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    numbersList.appendChild(numberCard);
+                });
+            }
+            
+            // تصفية الأرقام حسب البحث
+            function filterNumbers() {
+                const searchTerm = numberSearch.value.trim().toLowerCase();
+                const numberCards = numbersList.querySelectorAll('.number-card');
+                
+                let visibleCards = 0;
+                
+                numberCards.forEach(card => {
+                    const name = card.querySelector('.number-name').textContent.toLowerCase();
+                    const type = card.querySelector('.number-type').textContent.toLowerCase();
+                    const number = card.querySelector('.number-description:nth-child(1)').textContent.toLowerCase();
+                    const description = card.querySelector('.number-description:nth-child(2)').textContent.toLowerCase();
+                    
+                    if (name.includes(searchTerm) || type.includes(searchTerm) || 
+                        number.includes(searchTerm) || description.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // إظهار رسالة عدم وجود نتائج إذا لزم الأمر
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+            
+            // تغيير التبويب النشط
+            function setActiveTab(tab) {
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            }
+            
+            // البحث ضمن الأرقام
+            numberSearch.addEventListener('input', function() {
+                filterNumbers();
+            });
+            
+            // تغيير التصنيف عند النقر على التبويب
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    setActiveTab(this);
+                    showAllNumbers(this.dataset.category);
+                });
+            });
+            
+            // عرض الأرقام عند تحميل الصفحة
+            showAllNumbers();
+        });
+    </script>
+</body>
+</html>

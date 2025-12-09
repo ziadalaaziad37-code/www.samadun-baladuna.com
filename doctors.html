@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأطباء - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --dentist-color: #4CAF50;
+            --gynecology-color: #9C27B0;
+            --ent-color: #2196F3;
+            --nursing-color: #FFC107;
+            --medical-consultation-color: #607D8B;
+            --emergency-color: #FF5722;
+            --internal-color: #795548;
+            --pediatrics-color: #00BCD4;
+            --physiotherapy-color: #673AB7;
+            --orthopedics-color: #E91E63;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .doctors-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+        
+        .category-tab {
+            padding: 10px 20px;
+            background-color: var(--white);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(142, 68, 173, 0.3);
+        }
+        
+        .category-tab:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .doctors-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .doctor-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 25px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+        }
+        
+        .doctor-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .doctor-card:hover .doctor-avatar {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .doctor-info {
+            flex: 1;
+        }
+        
+        .doctor-name {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .doctor-specialty {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-body {
+            padding: 20px 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .doctor-details {
+            margin-bottom: 15px;
+        }
+        
+        .doctor-address, .doctor-schedule, .doctor-notes {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        
+        .doctor-address i, .doctor-schedule i, .doctor-notes i {
+            margin-left: 10px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-top: 2px;
+            min-width: 20px;
+        }
+        
+        .doctor-phone {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-color);
+        }
+        
+        .call-btn, .whatsapp-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .call-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .call-btn:hover, .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            display: none;
+            font-size: 1.1rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+        
+        /* تأثيرات للبطاقات حسب التخصص */
+        .doctor-card.dentist {
+            border-right-color: var(--dentist-color);
+        }
+        
+        .doctor-card.dentist .card-header {
+            background: linear-gradient(135deg, var(--dentist-color), #3d8b40);
+        }
+        
+        .doctor-card.gynecology {
+            border-right-color: var(--gynecology-color);
+        }
+        
+        .doctor-card.gynecology .card-header {
+            background: linear-gradient(135deg, var(--gynecology-color), #7b1fa2);
+        }
+        
+        .doctor-card.ent {
+            border-right-color: var(--ent-color);
+        }
+        
+        .doctor-card.ent .card-header {
+            background: linear-gradient(135deg, var(--ent-color), #1976d2);
+        }
+        
+        .doctor-card.nursing {
+            border-right-color: var(--nursing-color);
+        }
+        
+        .doctor-card.nursing .card-header {
+            background: linear-gradient(135deg, var(--nursing-color), #ffa000);
+        }
+        
+        .doctor-card.medical-consultation {
+            border-right-color: var(--medical-consultation-color);
+        }
+        
+        .doctor-card.medical-consultation .card-header {
+            background: linear-gradient(135deg, var(--medical-consultation-color), #455a64);
+        }
+        
+        .doctor-card.emergency {
+            border-right-color: var(--emergency-color);
+        }
+        
+        .doctor-card.emergency .card-header {
+            background: linear-gradient(135deg, var(--emergency-color), #d84315);
+        }
+        
+        .doctor-card.internal {
+            border-right-color: var(--internal-color);
+        }
+        
+        .doctor-card.internal .card-header {
+            background: linear-gradient(135deg, var(--internal-color), #5d4037);
+        }
+        
+        .doctor-card.pediatrics {
+            border-right-color: var(--pediatrics-color);
+        }
+        
+        .doctor-card.pediatrics .card-header {
+            background: linear-gradient(135deg, var(--pediatrics-color), #0097a7);
+        }
+        
+        .doctor-card.physiotherapy {
+            border-right-color: var(--physiotherapy-color);
+        }
+        
+        .doctor-card.physiotherapy .card-header {
+            background: linear-gradient(135deg, var(--physiotherapy-color), #512da8);
+        }
+        
+        .doctor-card.orthopedics {
+            border-right-color: var(--orthopedics-color);
+        }
+        
+        .doctor-card.orthopedics .card-header {
+            background: linear-gradient(135deg, var(--orthopedics-color), #c2185b);
+        }
+        
+        /* أيقونات التخصصات */
+        .specialty-icon {
+            font-size: 1.2rem;
+        }
+        
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 768px) {
+            .doctors-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .doctors-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .doctor-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .doctor-phone {
+                justify-content: center;
+            }
+            
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>الأطباء في سمادون</h1>
+            <p>قائمة بجميع الأطباء المتاحين للاستشارات الطبية</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- قسم الأطباء -->
+        <div class="doctors-section" id="doctorsSection">
+            <h2 class="section-title">
+                <i class="fas fa-user-md"></i> جميع الأطباء
+            </h2>
+            
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="all">الكل</div>
+                <div class="category-tab" data-category="dentist">أسنان</div>
+                <div class="category-tab" data-category="gynecology">نساء وتوليد</div>
+                <div class="category-tab" data-category="pediatrics">أطفال</div>
+                <div class="category-tab" data-category="internal">باطنة</div>
+                <div class="category-tab" data-category="ent">أنف وأذن</div>
+                <div class="category-tab" data-category="physiotherapy">علاج طبيعي</div>
+                <div class="category-tab" data-category="orthopedics">عظام</div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="doctorSearch" placeholder="ابحث عن طبيب...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <p>لا توجد نتائج مطابقة للبحث</p>
+            </div>
+            
+            <div class="doctors-list" id="doctorsList">
+                <!-- سيتم ملؤه بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأطباء
+        const doctorsData = [
+            // أسنان
+            {
+                name: "الدكتور عبد الحكيم ياسر الأودن",
+                phones: [
+                    {number: "01098784049", type: "call"}
+                ],
+                specialty: "dentist",
+                address: "بعد كوبري التبرعه النعناعيه - الدور الثالث - عمارة هيرو جيم",
+                schedule: "من 5:00 لـ 10:00 مساءً يومياً (غير متوفر الجمعة)",
+                notes: "تخصص جراحة أسنان"
+            },
+            {
+                name: "الدكتور وجدي حسن عطيه",
+                phones: [
+                    {number: "01123385502", type: "call"},
+                    {number: "01014161794", type: "call"}
+                ],
+                specialty: "dentist",
+                address: "عمارة الأطباء",
+                notes: "جراحه الفم و الاسنان"
+            },
+            {
+                name: "الدكتور مصطفي المعداوي",
+                phones: [
+                    {number: "01022821312", type: "call"}
+                ],
+                specialty: "dentist",
+                address: "بجوار هيبر الحمد - مستشفي جراحات اليوم الواحد في اشمون",
+                notes: "طب و جراحه الفم و اسنان"
+            },
+            {
+                name: "الدكتور أسامة الشتلة",
+                phones: [
+                    {number: "01099351790", type: "call"}
+                ],
+                specialty: "dentist",
+                address: "عند المزلقان فوق مطعم أبو عبده",
+                notes: "أخصائي طب وجراحة الفم والأسنان"
+            },
+            
+            // نساء وتوليد
+            {
+                name: "دكتور محمود المعداوي",
+                phones: [
+                    {number: "01101102146", type: "call"},
+                    {number: "01027317515", type: "call"}
+                ],
+                specialty: "gynecology",
+                address: "بعد كوبري التبرعه النعناعيه - الدور الثالث - عمارة هيرو جيم",
+                schedule: "من 6 لـ 11 مساءً (ما عدا الاثنين)",
+                notes: "اخصائي نساء وتوليد - تأخر الإنجاب"
+            },
+            {
+                name: "الدكتور أحمد رمضان زلابيه",
+                phones: [
+                    {number: "01223094303", type: "call"},
+                    {number: "01009629841", type: "call"}
+                ],
+                specialty: "gynecology",
+                address: "عمارة الأطباء",
+                notes: "جراحات النساء و توليد - حالات تاخر الانجاب - تشخيص الاشعه التلفزيونيه"
+            },
+            {
+                name: "الدكتور حسن عوض",
+                phones: [
+                    {number: "01003731007", type: "call"}
+                ],
+                specialty: "gynecology",
+                address: "بجوار هيبر الحمد",
+                notes: "نساء و توليد"
+            },
+            {
+                name: "الدكتور خالد خليف",
+                phones: [
+                    {number: "01102361100", type: "call"},
+                    {number: "01062343722", type: "call"}
+                ],
+                specialty: "gynecology",
+                notes: "نساء و توليد"
+            },
+            
+            // أطفال
+            {
+                name: "الدكتور أحمد سعيد نبايل",
+                phones: [
+                    {number: "01003905955", type: "call"},
+                    {number: "01124027377", type: "call"}
+                ],
+                specialty: "pediatrics",
+                schedule: "من 6 لـ 11 مساءً (ما عدا الجمعة)",
+                notes: "اخصائي اطفال و حديثي الولادة"
+            },
+            
+            // باطنة
+            {
+                name: "الدكتورة عزة عبدالمنصف جمعه",
+                phones: [
+                    {number: "01555487287", type: "call"}
+                ],
+                specialty: "internal",
+                address: "بجوار هيبر الحمد",
+                notes: "استشاري باطنه و كلي و السكر"
+            },
+            
+            // أنف وأذن
+            {
+                name: "دكتور علي محمد أبو سالم",
+                phones: [
+                    {number: "01557778520", type: "whatsapp"},
+                    {number: "01032470080", type: "call"}
+                ],
+                specialty: "ent",
+                schedule: "جنب المزلقان في شارع السوق القديم",
+                notes: "أخصائي أنف وأذن وحنجرة وجيوب أنفية ومناظير أنف"
+            },
+            
+            // علاج طبيعي
+            {
+                name: "الدكتور مصطفي عصام أبو عمر",
+                phones: [
+                    {number: "01009503592", type: "call"}
+                ],
+                specialty: "physiotherapy",
+                address: "مستشفى جراحات اليوم الواحد باشمون",
+                notes: "اخصائي علاج طبيعي"
+            },
+            {
+                name: "الدكتورة بسمة محمد طراد",
+                phones: [
+                    {number: "01000000000", type: "call"} // يجب إضافة الرقم الصحيح هنا
+                ],
+                specialty: "physiotherapy",
+                address: "وحدة جريس الصحية",
+                notes: "أخصائية علاج طبيعي والتغذية العلاجية"
+            },
+            
+            // عظام
+            {
+                name: "الدكتور عبد الناصر أبو راضي",
+                phones: [
+                    {number: "01069909192", type: "call"}
+                ],
+                specialty: "orthopedics",
+                address: "عند المزلقان فوق مطعم أبو عبده",
+                notes: "أخصائي جراحة العظام والمفاصل"
+            },
+            
+            // تمريض واستشارات
+            {
+                name: "الدكتور حامد مناع",
+                phones: [
+                    {number: "01023147348", type: "call"},
+                    {number: "01015398245", type: "call"}
+                ],
+                specialty: "medical-consultation",
+                schedule: "متاح للاستشارات والطوارئ"
+            },
+            {
+                name: "الدكتور محمود مختار عبد الحليم فوده",
+                phones: [
+                    {number: "01018819949", type: "call"}
+                ],
+                specialty: "nursing",
+                schedule: "خدمة تمريض مجانية",
+            }
+        ];
+
+        const specialtyNames = {
+            dentist: "أسنان",
+            gynecology: "نساء وتوليد",
+            ent: "أنف وأذن وحنجرة",
+            nursing: "تمريض",
+            "medical-consultation": "استشارات طبية",
+            emergency: "طوارئ",
+            internal: "باطنة",
+            pediatrics: "أطفال",
+            physiotherapy: "علاج طبيعي",
+            orthopedics: "عظام"
+        };
+
+        const specialtyIcons = {
+            dentist: "fa-tooth",
+            gynecology: "fa-baby",
+            ent: "fa-ear-listen",
+            nursing: "fa-hand-holding-medical",
+            "medical-consultation": "fa-stethoscope",
+            emergency: "fa-ambulance",
+            internal: "fa-heartbeat",
+            pediatrics: "fa-child",
+            physiotherapy: "fa-bone",
+            orthopedics: "fa-bone"
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const doctorsList = document.getElementById('doctorsList');
+            const doctorSearch = document.getElementById('doctorSearch');
+            const noResults = document.getElementById('noResults');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            
+            // عرض جميع الأطباء
+            function showAllDoctors(category = 'all') {
+                doctorsList.innerHTML = '';
+                let filteredDoctors = doctorsData;
+                
+                if (category !== 'all') {
+                    filteredDoctors = doctorsData.filter(doctor => doctor.specialty === category);
+                }
+                
+                if (filteredDoctors.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+                
+                filteredDoctors.forEach(doctor => {
+                    const doctorCard = document.createElement('div');
+                    doctorCard.className = `doctor-card ${doctor.specialty}`;
+                    
+                    // إنشاء أزرار الاتصال لكل رقم
+                    let phonesHTML = '';
+                    doctor.phones.forEach(phone => {
+                        const isWhatsapp = phone.type === 'whatsapp';
+                        phonesHTML += `
+                            <a href="${isWhatsapp ? 'https://wa.me/20' + phone.number : 'tel:' + phone.number}" 
+                               class="${isWhatsapp ? 'whatsapp-btn' : 'call-btn'}" 
+                               title="${phone.number}">
+                                <i class="${isWhatsapp ? 'fab fa-whatsapp' : 'fas fa-phone'}"></i>
+                            </a>
+                        `;
+                    });
+                    
+                    doctorCard.innerHTML = `
+                        <div class="card-header">
+                            <div class="doctor-avatar">
+                                <i class="fas ${specialtyIcons[doctor.specialty]}"></i>
+                            </div>
+                            <div class="doctor-info">
+                                <h3 class="doctor-name">${doctor.name}</h3>
+                                <div class="doctor-specialty">
+                                    <i class="fas ${specialtyIcons[doctor.specialty]} specialty-icon"></i> ${specialtyNames[doctor.specialty]}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="doctor-details">
+                                ${doctor.address ? `<div class="doctor-address"><i class="fas fa-map-marker-alt"></i> ${doctor.address}</div>` : ''}
+                                ${doctor.schedule ? `<div class="doctor-schedule"><i class="fas fa-clock"></i> ${doctor.schedule}</div>` : ''}
+                                ${doctor.notes ? `<div class="doctor-notes"><i class="fas fa-info-circle"></i> ${doctor.notes}</div>` : ''}
+                            </div>
+                            <div class="doctor-phone">
+                                ${phonesHTML}
+                            </div>
+                        </div>
+                    `;
+                    doctorsList.appendChild(doctorCard);
+                });
+            }
+            
+            // تصفية الأطباء حسب البحث
+            function filterDoctors() {
+                const searchTerm = doctorSearch.value.trim().toLowerCase();
+                const doctorCards = doctorsList.querySelectorAll('.doctor-card');
+                
+                let visibleCards = 0;
+                
+                doctorCards.forEach(card => {
+                    const name = card.querySelector('.doctor-name').textContent.toLowerCase();
+                    const specialty = card.querySelector('.doctor-specialty').textContent.toLowerCase();
+                    const address = card.querySelector('.doctor-address')?.textContent.toLowerCase() || '';
+                    const notes = card.querySelector('.doctor-notes')?.textContent.toLowerCase() || '';
+                    
+                    if (name.includes(searchTerm) || specialty.includes(searchTerm) || 
+                        address.includes(searchTerm) || notes.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // إظهار رسالة عدم وجود نتائج إذا لزم الأمر
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+            
+            // تغيير التبويب النشط
+            function setActiveTab(tab) {
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            }
+            
+            // البحث ضمن الأطباء
+            doctorSearch.addEventListener('input', function() {
+                filterDoctors();
+            });
+            
+            // تغيير التصنيف عند النقر على التبويب
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    setActiveTab(this);
+                    showAllDoctors(this.dataset.category);
+                });
+            });
+            
+            // عرض الأطباء عند تحميل الصفحة
+            showAllDoctors();
+        });
+    </script>
+</body>
+</html>

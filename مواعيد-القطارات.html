@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مواعيد القطارات - سمادون بلدنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #f39c12;
+            --accent-color: #f8f1f1;
+            --dark-color: #6c3483;
+            --light-color: #fef9e7;
+            --text-color: #333;
+            --white: #fff;
+            --button-hover: #e67e22;
+            --header-height: 70px;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --cairo-color: #2c3e50;
+            --shebin-color: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            color: var(--secondary-color);
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(rgba(142, 68, 173, 0.9), rgba(108, 52, 131, 0.9)), url('https://images.unsplash.com/photo-1519817914152-22d216bb9170?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .train-icon {
+            background-color: var(--white);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .trains-section {
+            padding: 0 15px 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .destination-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            background-color: var(--white);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--box-shadow);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #777;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            border-radius: 50px;
+            flex: 1;
+        }
+        
+        .tab-btn.active {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            box-shadow: 0 4px 10px rgba(142, 68, 173, 0.3);
+        }
+        
+        .schedule-container {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+        
+        .schedule-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .destination-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .cairo-icon {
+            background: linear-gradient(135deg, var(--cairo-color), #34495e);
+        }
+        
+        .shebin-icon {
+            background: linear-gradient(135deg, var(--shebin-color), #219653);
+        }
+        
+        .destination-title {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .train-schedule {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .train-schedule th, 
+        .train-schedule td {
+            padding: 15px 10px;
+            text-align: center;
+            border-bottom: 1px solid var(--accent-color);
+        }
+        
+        .train-schedule th {
+            background-color: rgba(142, 68, 173, 0.1);
+            color: var(--dark-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .train-schedule tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .train-schedule tr:hover {
+            background-color: rgba(142, 68, 173, 0.05);
+        }
+        
+        .destination-cairo {
+            color: var(--cairo-color);
+            font-weight: bold;
+        }
+        
+        .destination-shebin {
+            color: var(--shebin-color);
+            font-weight: bold;
+        }
+        
+        .telegram-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .telegram-btn {
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #0088cc, #006699);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 136, 204, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 250px;
+            justify-content: center;
+        }
+        
+        .telegram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 136, 204, 0.4);
+        }
+        
+        .telegram-btn.web {
+            background: linear-gradient(135deg, var(--secondary-color), var(--button-hover));
+        }
+        
+        .note {
+            margin-top: 20px;
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            background-color: var(--accent-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* التصميم المتجاوب */
+        @media (max-width: 768px) {
+            .destination-tabs {
+                flex-direction: column;
+                border-radius: var(--border-radius);
+            }
+            
+            .tab-btn {
+                border-radius: 0;
+            }
+            
+            .tab-btn:first-child {
+                border-top-left-radius: var(--border-radius);
+                border-top-right-radius: var(--border-radius);
+            }
+            
+            .tab-btn:last-child {
+                border-bottom-left-radius: var(--border-radius);
+                border-bottom-right-radius: var(--border-radius);
+            }
+            
+            .train-schedule {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .telegram-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .telegram-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .train-schedule th, 
+            .train-schedule td {
+                padding: 10px 5px;
+                font-size: 0.9rem;
+            }
+            
+            .schedule-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>سمادون</span> بلدنا
+            </div>
+            <a href="home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="train-icon">
+                <i class="fas fa-train"></i>
+            </div>
+            <h1>مواعيد القطارات من سمادون</h1>
+            <p>جدول مواعيد القطارات المتجهة من محطة سمادون إلى القاهرة وشبين الكوم</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="trains-section">
+            <h2 class="section-title">
+                <i class="fas fa-clock"></i> جداول المواعيد
+            </h2>
+            
+            <div class="destination-tabs">
+                <button class="tab-btn active" onclick="showSchedule('cairo')">إلى القاهرة</button>
+                <button class="tab-btn" onclick="showSchedule('shebin')">إلى شبين الكوم</button>
+            </div>
+            
+            <!-- جدول قطارات القاهرة -->
+            <div class="schedule-container" id="cairo-schedule">
+                <div class="schedule-header">
+                    <div class="destination-icon cairo-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3 class="destination-title">قطارات متجهة إلى القاهرة</h3>
+                </div>
+                
+                <table class="train-schedule">
+                    <thead>
+                        <tr>
+                            <th>رقم القطار</th>
+                            <th>وقت المغادرة</th>
+                            <th>المحطة</th>
+                            <th>الوجهة النهائية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>512</td>
+                            <td>4:29 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>530</td>
+                            <td>5:00 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>532</td>
+                            <td>5:50 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>534</td>
+                            <td>7:00 ص</td>
+                            <td>سمadون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>538</td>
+                            <td>7:25 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>540</td>
+                            <td>8:36 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>122</td>
+                            <td>9:15 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>124</td>
+                            <td>10:00 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>544</td>
+                            <td>11:35 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>562</td>
+                            <td>1:52 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>546</td>
+                            <td>3:20 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>548</td>
+                            <td>4:56 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>550</td>
+                            <td>5:54 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>552</td>
+                            <td>6:26 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>554</td>
+                            <td>7:30 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>556</td>
+                            <td>7:45 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>558</td>
+                            <td>10:48 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                        <tr>
+                            <td>560</td>
+                            <td>11:55 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-cairo">القاهرة</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- جدول قطارات شبين الكوم -->
+            <div class="schedule-container" id="shebin-schedule" style="display: none;">
+                <div class="schedule-header">
+                    <div class="destination-icon shebin-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="destination-title">قطارات متجهة إلى شبين الكوم</h3>
+                </div>
+                
+                <table class="train-schedule">
+                    <thead>
+                        <tr>
+                            <th>رقم القطار</th>
+                            <th>وقت المغادرة</th>
+                            <th>المحطة</th>
+                            <th>الوجهة النهائية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>119</td>
+                            <td>6:19 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>535</td>
+                            <td>6:51 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>537</td>
+                            <td>7:50 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>539</td>
+                            <td>8:50 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>543</td>
+                            <td>10:45 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>515</td>
+                            <td>12:31 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>515</td>
+                            <td>1:12 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>521</td>
+                            <td>3:05 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>55</td>
+                            <td>4:33 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>53</td>
+                            <td>5:37 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>559</td>
+                            <td>6:33 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>563</td>
+                            <td>7:15 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>557</td>
+                            <td>8:15 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>123</td>
+                            <td>9:18 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>561</td>
+                            <td>10:50 م</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                        <tr>
+                            <td>549</td>
+                            <td>12:30 ص</td>
+                            <td>سمادون</td>
+                            <td class="destination-shebin">شبين الكوم</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="note">
+                ملاحظة: هذه المواعيد عرضة للتغيير، يرجى التأكد من المواعيد قبل السفر عن طريق رابط التليجرام في الأسفل
+            </div>
+            
+            <div class="telegram-container">
+                <a href="tg://resolve?domain=samadon_bldna" class="telegram-btn">
+                    <i class="fab fa-telegram"></i> انضم لقناتنا على التليجرام
+                </a>
+                <a href="https://t.me/samadon_bldna" class="telegram-btn web" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> فتح في المتصفح
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function showSchedule(destination) {
+            // إخفاء جميع الجداول
+            document.getElementById('cairo-schedule').style.display = 'none';
+            document.getElementById('shebin-schedule').style.display = 'none';
+            
+            // إظهار الجدول المطلوب
+            document.getElementById(destination + '-schedule').style.display = 'block';
+            
+            // تحديث الأزرار النشطة
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                if (tab.textContent.includes(destination === 'cairo' ? 'القاهرة' : 'شبين')) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
